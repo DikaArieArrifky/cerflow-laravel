@@ -132,7 +132,7 @@
         {{-- Topbar --}}
         <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between shrink-0">
             <div>
-                <h1 class="text-lg font-semibold text-slate-900 leading-tight">
+                <h1 class="text-lg font-bold text-slate-900 leading-tight">
                     {{ $pageHeader ?? $pageTitle ?? 'Dashboard' }}
                 </h1>
                 @if(isset($pageSubtitle))

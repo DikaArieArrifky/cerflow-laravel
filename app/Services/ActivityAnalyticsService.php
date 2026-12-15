@@ -30,7 +30,7 @@ class ActivityAnalyticsService
             $session->load('cerMap');
         }
 
-        $logs = $session->logs;
+        $logs = $session->logs->where('action_type', '!=', 'page_hidden')->values();
 
         $totalEvents = $logs->count();
         $connectCount = 0;

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\UserLog;
 use App\Models\UserSession;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class ActivityLogService
@@ -22,6 +23,7 @@ class ActivityLogService
         'reading_close',
         'open_material',
         'close_material',
+        'page_hidden',
     ];
 
     /**
@@ -63,6 +65,28 @@ class ActivityLogService
             throw ValidationException::withMessages([
                 'action_type' => "Tipe aksi '{$actionType}' tidak valid. Pilihan: " . implode(', ', self::ALLOWED_ACTIONS),
             ]);
+        }
+
+        if ($actionType === 'page_hidden') {
+            $event = validator(['event' => $actionData], [
+                'event' => 'required|array:hidden_at_ms,duration_ms',
+                'event.hidden_at_ms' => 'required|integer|min:1|max:253402300799999',
+                'event.duration_ms' => 'required|integer|min:3000|max:253402300799999',
+            ])->validate()['event'];
+
+            // A reload may retry an event whose response never reached the browser.
+            return DB::transaction(function () use ($session, $event, $actionType) {
+                $locked = UserSession::lockForUpdate()->findOrFail($session->id);
+                if ($locked->is_submitted) {
+                    throw ValidationException::withMessages(['session_id' => 'Sesi sudah ditutup.']);
+                }
+                $start = (int) $event['hidden_at_ms'];
+                return $locked->visibilityEvents()->where('action_data->hidden_at_ms', $start)->first()
+                    ?? $locked->logs()->create([
+                        'action_type' => $actionType,
+                        'action_data' => ['hidden_at_ms' => $start, 'duration_ms' => (int) $event['duration_ms']],
+                    ]);
+            });
         }
 
         // Normalize action data (array or decoded JSON)

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Masuk ke CERFlow</title>
     <link rel="icon" href="{{ asset('cerflow.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body>
@@ -50,21 +51,59 @@
             </div>
             <h2 id="example-title">Mengapa sendok logam terasa lebih dingin?</h2>
             <p>Contoh argumen ilmiah dengan metode CER</p>
-            <details name="cer">
-                <summary>Klaim</summary>
-                <p>Sendok logam terasa lebih dingin daripada sendok kayu meski suhu keduanya sama.</p>
-            </details>
-            <details name="cer">
-                <summary>Bukti</summary>
-                <p>Setelah semalaman di ruangan yang sama, kedua sendok menunjukkan suhu yang sama pada termometer.</p>
-            </details>
-            <details name="cer">
-                <summary>Penalaran</summary>
-                <p>Logam menghantarkan panas lebih baik daripada kayu. Panas dari tangan yang lebih hangat berpindah lebih cepat ke logam sehingga kulit terasa lebih dingin.</p>
-            </details>
+            <div class="cer-steps">
+                <details name="cer">
+                    <summary>Klaim</summary>
+                    <p>Sendok logam terasa lebih dingin daripada sendok kayu meski suhu keduanya sama.</p>
+                </details>
+                <details name="cer">
+                    <summary>Bukti</summary>
+                    <p>Setelah semalaman di ruangan yang sama, kedua sendok menunjukkan suhu yang sama pada termometer.</p>
+                </details>
+                <details name="cer">
+                    <summary>Penalaran</summary>
+                    <p>Logam menghantarkan panas lebih baik daripada kayu. Panas dari tangan yang lebih hangat berpindah lebih cepat ke logam sehingga kulit terasa lebih dingin.</p>
+                </details>
+            </div>
         </article>
     </aside>
     <script>
+        const steps = document.querySelector('.cer-steps');
+        let hoveredStep = null;
+
+        function closeStep() {
+            steps.querySelector('details[open]')?.removeAttribute('open');
+        }
+
+        // Only real pointer movement should switch cards when the layout shifts.
+        steps.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse') return;
+            const step = event.target.closest('details');
+            if (step && step !== hoveredStep) step.open = true;
+            hoveredStep = step;
+        });
+        steps.addEventListener('pointerleave', event => {
+            if (event.pointerType !== 'mouse') return;
+            hoveredStep = null;
+            closeStep();
+        });
+        steps.addEventListener('click', event => {
+            if (event.pointerType === 'mouse' && event.target.closest('summary')) {
+                event.preventDefault();
+            }
+        });
+        steps.addEventListener('focusin', event => {
+            if (event.target.matches('summary:focus-visible')) {
+                event.target.closest('details').open = true;
+            }
+        });
+        steps.addEventListener('focusout', event => {
+            if (!steps.contains(event.relatedTarget) && !hoveredStep) closeStep();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeStep();
+        });
+
         const password = document.querySelector('#password');
         const toggle = document.querySelector('.password button');
         const submit = document.querySelector('button[type="submit"]');

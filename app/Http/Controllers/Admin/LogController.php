@@ -35,7 +35,7 @@ class LogController extends Controller
             'cerMap',
             'score',
             'logs' => fn ($q) => $q->orderBy('created_at', 'asc')->orderBy('id', 'asc'),
-        ])->where('is_submitted', true);
+        ]);
 
         if (! empty($filters['materi'])) {
             $query->whereHas('cerMap', function ($q) use ($filters) {
@@ -60,7 +60,11 @@ class LogController extends Controller
             $query->where('start_time', '<=', $filters['end']);
         }
 
-        $sessions = $query->orderBy('start_time', 'desc')->get();
+        $reviewSessions = (clone $query)->setEagerLoads([])
+            ->with(['user', 'cerMap', 'visibilityEvents' => fn ($q) => $q->orderBy('id')])
+            ->has('visibilityEvents', '>=', 3)->latest('start_time')->get();
+
+        $sessions = $query->where('is_submitted', true)->orderBy('start_time', 'desc')->get();
 
         $sessionAnalytics = $sessions->map(function ($session) {
             return [
@@ -69,11 +73,12 @@ class LogController extends Controller
             ];
         });
 
-        $loggedMaps = CerMap::whereHas('sessions', fn ($q) => $q->where('is_submitted', true))
+        $loggedMaps = CerMap::whereHas('sessions', fn ($q) => $q->where('is_submitted', true)
+            ->orHas('visibilityEvents', '>=', 3))
             ->orderBy('title')
             ->get();
 
-        return view('admin.logs', compact('sessionAnalytics', 'loggedMaps', 'filters'));
+        return view('admin.logs', compact('sessionAnalytics', 'loggedMaps', 'filters', 'reviewSessions'));
     }
 
     /**

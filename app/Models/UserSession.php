@@ -49,4 +49,9 @@ class UserSession extends Model
     {
         return $this->hasOne(Score::class, 'session_id');
     }
+
+    public function visibilityEvents(): HasMany
+    {
+        return $this->logs()->where('action_type', 'page_hidden');
+    }
 }

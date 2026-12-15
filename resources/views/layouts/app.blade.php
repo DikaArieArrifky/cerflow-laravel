@@ -18,6 +18,17 @@
         tailwind.config = {
             theme: {
                 extend: {
+                    letterSpacing: { tight: '-0.01em' },
+                    fontFamily: {
+                        sans: ['var(--font-ui)'],
+                        mono: ['var(--font-ui)'],
+                    },
+                    fontWeight: {
+                        normal: '300',
+                        semibold: '500',
+                        bold: '600',
+                        black: '600',
+                    },
                     colors: {
                         primary: {
                             50: '#eef2ff',
@@ -35,6 +46,7 @@
     </script>
     
     {{-- CERFlow Academic Styles --}}
+    <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     
     @stack('styles')

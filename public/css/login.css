@@ -3,6 +3,8 @@
     --ink: #09090a;
     --muted: #c1bfc5;
     --focus: #9adee7;
+    --mint: #75ddc6;
+    --mint-light: #ddf7f1;
     --sea-glass:
         radial-gradient(ellipse 94% 74% at 50% 77%,
             #040406 14%, rgb(4 4 7 / 98%) 34%, rgb(5 5 10 / 88%) 51%,
@@ -21,7 +23,7 @@ body {
     min-height: 100dvh;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
     background: #07070b;
     color: #fff;
 }
@@ -42,8 +44,8 @@ aside { display: none; }
     justify-content: center;
     gap: 8px;
     font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -.03em;
+    font-weight: 500;
+    letter-spacing: -.01em;
 }
 
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
@@ -67,25 +69,22 @@ h1, h2, form > p, article > p { text-align: center; }
 h2 {
     margin: 20px 0 12px;
     font-size: clamp(1.875rem, 2.7vw, 2.25rem);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
-    letter-spacing: -.03em;
+    letter-spacing: -.01em;
     text-wrap: balance;
 }
 
-article > p { color: var(--muted); flex: 1; margin-bottom: 20px; }
+article > p { color: var(--muted); margin-bottom: 20px; }
 details {
     counter-increment: step;
     margin: 12px auto 0;
     width: min(100%, 384px);
-    background: #262528;
+    background: #1c1d21;
     border-radius: 10px;
 }
-details[open], article:not(:has(details[open])) details:first-of-type {
-    background: white;
-    color: var(--ink);
-    --number-bg: var(--ink);
-    --hover: #155f63;
+details[open] {
+    background: #2c2e34;
 }
 summary {
     display: flex;
@@ -93,7 +92,6 @@ summary {
     gap: 12px;
     padding: 18px 24px;
     font-size: 1.0625rem;
-    font-weight: 500;
     list-style: none;
     cursor: pointer;
     border-radius: inherit;
@@ -107,8 +105,11 @@ summary::before {
     height: 28px;
     font-size: .875rem;
     border-radius: 50%;
-    background: var(--number-bg, #4b4a4d);
-    color: white;
+    background: #393b42;
+}
+details[open] summary::before {
+    background: var(--mint-light);
+    color: var(--ink);
 }
 summary::after {
     content: "";
@@ -120,25 +121,22 @@ summary::after {
     transform: rotate(45deg);
 }
 details[open] summary::after { transform: rotate(225deg); }
-summary:hover, summary:active { color: var(--hover, var(--focus)); }
 details p {
     padding: 0 24px 20px 64px;
     font-size: .9375rem;
-    color: #49474d;
+    color: #e1e5ec;
 }
 
 form { width: min(100%, 440px); }
 h1 {
     font-size: clamp(1.625rem, 7vw, 2rem);
-    letter-spacing: -.035em;
-    font-weight: 500;
+    letter-spacing: -.01em;
 }
 form p { margin: 8px 0 32px; color: var(--muted); text-wrap: balance; }
 
 label {
     display: block;
     font-size: .9375rem;
-    font-weight: 500;
     margin: 24px 0 8px;
 }
 
@@ -154,10 +152,14 @@ input {
     padding: 0 16px;
     background: #1c1c1c;
     font-size: 16px;
-    border: 1px solid #747478;
+    border: none;
 }
 input::placeholder { color: #b4b4b4; font-size: .9375rem; }
-input:focus { background: #222; }
+input:focus {
+    outline: none;
+    background: #283536;
+}
+label:has(+ input:focus), label:has(+ .password input:focus) { color: var(--mint-light); }
 
 button {
     border: none;
@@ -165,6 +167,10 @@ button {
     cursor: pointer;
 }
 
+summary:focus-visible {
+    outline: none;
+    color: var(--mint);
+}
 :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -188,13 +194,13 @@ button[type="submit"] {
     width: 100%;
     height: 52px;
     margin-top: 32px;
-    background: white;
-    color: var(--ink);
-    font-weight: 600;
+    background: var(--mint-light);
+    color: #09241f;
+    font-weight: 500;
 }
 
-button[type="submit"]:hover { background: #e7e7e7; }
-button[type="submit"]:active { background: #ccc; }
+button[type="submit"]:enabled:hover { background: #effbf8; }
+button[type="submit"]:enabled:active { background: #c8f1e8; }
 button:disabled { cursor: wait; }
 
 [role="alert"] {
@@ -218,12 +224,12 @@ button:disabled { cursor: wait; }
 
 @media (min-width: 56rem) and (min-height: 30rem), (min-width: 64rem) {
     body {
-        grid-template-columns: 55% 45%;
+        grid-template-columns: 42% 58%;
         grid-template-rows: minmax(32px, 1fr) auto minmax(32px, 1fr);
         background: #000;
     }
 
-    /* Equal outer tracks center the shared row even when a CER example expands. */
+    /* The form sets the middle row. CER content can expand into the space below. */
     aside {
         display: grid;
         grid-area: 1 / 1 / -1 / 2;
@@ -232,15 +238,23 @@ button:disabled { cursor: wait; }
         position: relative;
         isolation: isolate;
         margin: 8px 0 8px 8px;
-        padding-inline: 4vw;
+        padding-inline: clamp(12px, 21vw - 210px, 4vw);
         background: var(--sea-glass);
         border-radius: 32px;
     }
 
     article {
-        grid-row: 2;
+        grid-row: 2 / -1;
+        contain: size;
         display: flex;
         flex-direction: column;
+    }
+
+    .cer-steps {
+        overflow-y: auto;
+        overflow-anchor: none;
+        scrollbar-gutter: stable both-edges;
+        padding: 0 4px 8px;
     }
 
     main {
@@ -257,8 +271,6 @@ button:disabled { cursor: wait; }
     input, button[type="submit"] { height: 56px; }
     button[type="submit"] { margin-top: 40px; }
     [role="alert"] { margin-bottom: 20px; }
-    /* Expanding an example should not stretch the gaps between form fields. */
-    body:has(details[open]) main { align-self: start; }
 }
 
 @media (max-height: 53rem) {

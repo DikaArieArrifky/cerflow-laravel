@@ -190,10 +190,13 @@ async function startLearning(i) {
         const data = await ApiClient.post('/api/sessions', { map_id: currentMap.id });
         if (data.status === 'success' || data.success) {
             currentSessionId = data.session_id || (data.data && data.data.session_id);
+            SessionVisibility.start(currentSessionId);
             saveState();
         }
     } catch(err) {
         console.error("Start session error:", err);
+        alert('Sesi belum dapat dimulai. Periksa koneksi lalu coba lagi.');
+        return;
     }
 
     // UI Updates
@@ -228,6 +231,7 @@ function restoreSession(i, sid, savedConnections, colOrder) {
     currentMapIndex = i;
     currentMap = cerMaps[i];
     currentSessionId = sid;
+    SessionVisibility.start(sid);
     connections = savedConnections || [];
     isLocked = false;
     isSubmitting = false;
@@ -271,6 +275,7 @@ async function backToSelector() {
 }
 
 function goToSelector() {
+    SessionVisibility.stop();
     connections = [];
     currentMap = null;
     currentMapIndex = null;
@@ -799,6 +804,7 @@ async function confirmSubmit() {
     };
 
     try {
+        await SessionVisibility.flush();
         const data = await ApiClient.post('/api/scores', {
             map_id: currentMap.id,
             score: clientScore.toFixed(2),
@@ -807,6 +813,7 @@ async function confirmSubmit() {
         });
 
         if (data.status === 'success' || data.success) {
+            SessionVisibility.stop();
             clearState();
             closeSubmitModal();
             

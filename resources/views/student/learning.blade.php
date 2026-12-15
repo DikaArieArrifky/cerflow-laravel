@@ -186,6 +186,10 @@
         </div>
     </div>
 
+    <p id="visibility-notice" class="shrink-0 bg-indigo-50 px-6 py-2 text-xs text-indigo-900" role="status">
+        Tetap di halaman ini, termasuk saat membaca materi. Jika halaman tersembunyi selama 3 detik atau lebih, waktunya dicatat. Mulai kejadian ketiga, dosen dapat meninjau sesi ini.
+    </p>
+
     {{-- Interactive CER Canvas --}}
     <div id="cer-canvas-container" class="flex-1 relative overflow-y-auto pb-24 p-6 bg-slate-50/50">
         <svg id="svg-canvas">
@@ -413,5 +417,14 @@
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 <script src="{{ asset('js/api-client.js') }}"></script>
 <script src="{{ asset('js/dialog-utils.js') }}"></script>
+<dialog id="visibility-warning" aria-labelledby="visibility-title" aria-describedby="visibility-message"
+        class="m-auto w-11/12 max-w-md rounded-xl bg-white p-6 shadow-xl backdrop:bg-slate-900/60">
+    <h2 id="visibility-title" class="text-lg font-bold text-slate-900">Halaman sempat tersembunyi</h2>
+    <p id="visibility-message" class="my-4 text-sm leading-6 text-slate-700"></p>
+    <form method="dialog" class="text-right">
+        <button autofocus class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Lanjutkan belajar</button>
+    </form>
+</dialog>
+<script src="{{ asset('js/session-visibility.js') }}"></script>
 <script src="{{ asset('js/siswa.js') }}"></script>
 @endsection
