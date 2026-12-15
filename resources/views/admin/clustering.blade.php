@@ -1,6 +1,5 @@
 @extends('layouts.admin', [
     'pageTitle' => 'Analisis Clustering K-Means',
-    'pageSubtitle' => 'Pengelompokan pola perilaku rekonstruksi CER dan korelasinya terhadap hasil belajar (K=3)',
     'navContext' => 'clustering'
 ])
 
@@ -22,7 +21,7 @@
 
     {{-- Notification Alerts --}}
     @if(session('status'))
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center justify-between">
+        <div class="p-4 rounded-xl bg-emerald-50 text-emerald-800 text-xs flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <span class="font-medium">{{ session('status') }}</span>
@@ -31,7 +30,7 @@
     @endif
 
     @if(session('error'))
-        <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center justify-between">
+        <div class="p-4 rounded-xl bg-red-50 text-red-800 text-xs flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                 <span class="font-medium">{{ session('error') }}</span>
@@ -40,11 +39,11 @@
     @endif
 
     {{-- Filter Toolbar --}}
-    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+    <div class="bg-white p-5 rounded-xl shadow-sm">
         <form method="GET" action="{{ route('admin.clustering') }}" class="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex-1 w-full sm:w-auto flex flex-col sm:flex-row items-center gap-3">
                 <label for="map_id" class="text-xs font-semibold text-slate-700 shrink-0">Pilih Materi CER:</label>
-                <select name="map_id" id="map_id" class="w-full sm:w-80 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-transparent transition">
+                <select name="map_id" id="map_id" class="w-full sm:w-80 px-3 py-2 bg-slate-50 rounded-lg text-sm text-slate-800 focus:outline-none transition">
                     @forelse($maps as $m)
                         <option value="{{ $m->id }}" {{ $selectedMapId == $m->id ? 'selected' : '' }}>
                             Modul #{{ $m->id }} - {{ $m->title }}
@@ -69,7 +68,7 @@
 
     @if(!$selectedMapId || empty($clusteringResult['students']))
         {{-- Empty State --}}
-        <div class="py-16 text-center bg-white rounded-xl border border-dashed border-slate-300">
+        <div class="py-16 text-center bg-white rounded-xl">
             <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
             </div>
@@ -82,7 +81,7 @@
 
         {{-- Research Correlation Insight Banner --}}
         @if(!empty($clusteringResult['insights']['summary']))
-            <div class="p-5 rounded-xl bg-indigo-50 border border-indigo-200 shadow-xs flex items-start gap-4">
+            <div class="p-5 rounded-xl bg-indigo-50 shadow-xs flex items-start gap-4">
                 <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
@@ -104,14 +103,13 @@
                 @php
                     $isTop = $cluster['cluster_id'] === 1;
                     $isMid = $cluster['cluster_id'] === 2;
-                    $colorBg = $isTop ? 'border-t-emerald-500' : ($isMid ? 'border-t-blue-500' : 'border-t-amber-500');
-                    $badgeBg = $isTop ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ($isMid ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-700 border-amber-200');
+                    $badgeBg = $isTop ? 'bg-emerald-50 text-emerald-700' : ($isMid ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700');
                     $iconColor = $isTop ? 'text-emerald-600' : ($isMid ? 'text-blue-600' : 'text-amber-600');
                 @endphp
-                <div class="bg-white rounded-xl border border-slate-200 border-t-4 {{ $colorBg }} p-6 shadow-sm flex flex-col justify-between">
+                <div class="bg-white rounded-xl p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold border {{ $badgeBg }}">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold {{ $badgeBg }}">
                                 {{ $cluster['cluster_label'] }}
                             </span>
                             <span class="text-xs font-semibold text-slate-500">
@@ -125,7 +123,7 @@
                         <p class="text-xs text-slate-500 mb-5">Karakteristik pengerjaan peta CER</p>
 
                         {{-- Academic Scores Metric Box --}}
-                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3 mb-5">
+                        <div class="bg-slate-50 rounded-xl p-4 space-y-3 mb-5">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs text-slate-600">Rata-rata Nilai Map CER:</span>
                                 <span class="text-lg font-black text-slate-900 font-mono">{{ $cluster['avg_map_score'] }}%</span>
@@ -180,7 +178,7 @@
         {{-- Visualizations (Chart.js) --}}
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {{-- Chart 1: Academic Scores Comparison --}}
-            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div class="bg-white p-6 rounded-xl shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="text-sm font-bold text-slate-900">Perbandingan Nilai Map CER vs Pre/Post-Test</h4>
@@ -194,7 +192,7 @@
             </div>
 
             {{-- Chart 2: Activity Behavior Comparison --}}
-            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div class="bg-white p-6 rounded-xl shadow-sm flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="text-sm font-bold text-slate-900">Distribusi Perilaku Belajar Antar Cluster</h4>
@@ -209,8 +207,8 @@
         </div>
 
         {{-- Detail Table of Cluster Members --}}
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Tabel Detail Anggota per Cluster</h3>
                     <p class="text-xs text-slate-500">Rincian aktivitas 7 dimensi, Nilai Map CER, Pre-test, dan Post-test</p>
@@ -232,7 +230,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse whitespace-nowrap text-xs" id="students-table">
                     <thead>
-                        <tr class="bg-slate-50/75 border-b border-slate-200 font-semibold text-slate-600">
+                        <tr class="bg-slate-50/75 font-semibold text-slate-600">
                             <th class="py-3 px-4">No</th>
                             <th class="py-3 px-4">Mahasiswa</th>
                             <th class="py-3 px-4 text-center">Cluster</th>
@@ -249,14 +247,14 @@
                             <th class="py-3 px-4 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                    <tbody class="text-slate-700">
                         @foreach($clusteringResult['students'] as $idx => $student)
                             @php
                                 $badgeStyle = match ($student['cluster_id'] ?? 0) {
-                                    1 => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                                    2 => 'bg-blue-50 text-blue-700 border-blue-200',
-                                    3 => 'bg-amber-50 text-amber-700 border-amber-200',
-                                    default => 'bg-slate-100 text-slate-700 border-slate-200',
+                                    1 => 'bg-emerald-50 text-emerald-700',
+                                    2 => 'bg-blue-50 text-blue-700',
+                                    3 => 'bg-amber-50 text-amber-700',
+                                    default => 'bg-slate-100 text-slate-700',
                                 };
                             @endphp
                             <tr class="hover:bg-slate-50/80 transition cluster-row" data-cluster="{{ $student['cluster_id'] }}">
@@ -266,7 +264,7 @@
                                     <div class="text-[10px] text-slate-400 font-mono">{{ '@' . $student['username'] }}</div>
                                 </td>
                                 <td class="py-3 px-4 text-center">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full font-bold border text-[11px] {{ $badgeStyle }}">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full font-bold text-[11px] {{ $badgeStyle }}">
                                         {{ $student['cluster_label'] ?? '-' }}
                                     </span>
                                 </td>
@@ -309,9 +307,9 @@
      MODAL KELOLA NILAI PRE-TEST & POST-TEST MAHASISWA
      ========================================================================= --}}
 <div id="modal-test-scores" class="fixed inset-0 z-[200] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {{-- Header --}}
-        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div class="px-6 py-4 bg-slate-50 flex items-center justify-between shrink-0">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
@@ -327,11 +325,11 @@
         </div>
 
         {{-- Modal Navigation Tabs --}}
-        <div class="px-6 pt-3 bg-slate-50 border-b border-slate-200 flex gap-4 shrink-0">
-            <button type="button" id="tab-btn-inline" onclick="switchModalTab('inline')" class="pb-3 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition">
+        <div class="px-6 pt-3 bg-slate-50 flex gap-4 shrink-0">
+            <button type="button" id="tab-btn-inline" onclick="switchModalTab('inline')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 transition">
                 Input / Edit Langsung
             </button>
-            <button type="button" id="tab-btn-import" onclick="switchModalTab('import')" class="pb-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+            <button type="button" id="tab-btn-import" onclick="switchModalTab('import')" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition">
                 Import dari File CSV
             </button>
         </div>
@@ -342,10 +340,10 @@
                 Masukkan nilai Pre-Test dan Post-Test (skala 0 - 100). Sistem akan secara otomatis menghitung selisih nilai (Gain).
             </p>
 
-            <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="rounded-xl overflow-hidden">
                 <table class="w-full text-left text-xs border-collapse">
                     <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 font-semibold text-slate-600">
+                        <tr class="bg-slate-50 font-semibold text-slate-600">
                             <th class="py-2.5 px-3">Mahasiswa</th>
                             <th class="py-2.5 px-3 text-center">Nilai Map CER</th>
                             <th class="py-2.5 px-3">Pre-Test</th>
@@ -354,7 +352,7 @@
                             <th class="py-2.5 px-3 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody>
                         @forelse($studentListForModal as $s)
                             <tr id="row-student-{{ $s['user_id'] }}" class="hover:bg-slate-50">
                                 <td class="py-2 px-3">
@@ -369,21 +367,21 @@
                                            id="input-pre-{{ $s['user_id'] }}" 
                                            value="{{ $s['pre_test'] !== null ? $s['pre_test'] : '' }}" 
                                            placeholder="0-100"
-                                           class="w-20 px-2 py-1 bg-white border border-slate-200 rounded text-xs font-mono focus:ring-1 focus:ring-indigo-600 focus:outline-none">
+                                           class="w-20 px-2 py-1 bg-white rounded text-xs font-mono focus:outline-none">
                                 </td>
                                 <td class="py-2 px-3">
                                     <input type="number" step="0.01" min="0" max="100" 
                                            id="input-post-{{ $s['user_id'] }}" 
                                            value="{{ $s['post_test'] !== null ? $s['post_test'] : '' }}" 
                                            placeholder="0-100"
-                                           class="w-20 px-2 py-1 bg-white border border-slate-200 rounded text-xs font-mono focus:ring-1 focus:ring-indigo-600 focus:outline-none">
+                                           class="w-20 px-2 py-1 bg-white rounded text-xs font-mono focus:outline-none">
                                 </td>
                                 <td class="py-2 px-3">
                                     <input type="number" step="0.01" min="0" max="100" 
                                            id="input-delayed-{{ $s['user_id'] }}" 
                                            value="{{ $s['delayed_test'] !== null ? $s['delayed_test'] : '' }}" 
                                            placeholder="Opsional"
-                                           class="w-20 px-2 py-1 bg-white border border-slate-200 rounded text-xs font-mono focus:ring-1 focus:ring-indigo-600 focus:outline-none">
+                                           class="w-20 px-2 py-1 bg-white rounded text-xs font-mono focus:outline-none">
                                 </td>
                                 <td class="py-2 px-3 text-center">
                                     <button type="button" 
@@ -406,7 +404,7 @@
 
         {{-- Tab 2: CSV Import Form --}}
         <div id="tab-content-import" class="flex-1 overflow-y-auto p-6 hidden space-y-6">
-            <div class="bg-indigo-50/50 rounded-xl p-4 border border-indigo-100 flex items-start gap-3">
+            <div class="bg-indigo-50/50 rounded-xl p-4 flex items-start gap-3">
                 <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <div class="text-xs text-slate-700 leading-relaxed">
                     Unggah file CSV dengan kolom header: <code>username, pre_test, post_test, delayed_test</code>.
@@ -420,10 +418,10 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih File CSV:</label>
-                    <input type="file" name="csv_file" accept=".csv,text/csv" required class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition border border-slate-200 rounded-lg p-2 bg-slate-50">
+                    <input type="file" name="csv_file" accept=".csv,text/csv" required class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition rounded-lg p-2 bg-slate-50">
                 </div>
 
-                <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+                <div class="flex items-center justify-between pt-4">
                     <a href="{{ route('admin.clustering.test-scores.template') }}" class="inline-flex items-center gap-1.5 text-xs text-indigo-600 hover:text-indigo-800 font-semibold transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                         <span>Download Template CSV</span>
@@ -438,7 +436,7 @@
         </div>
 
         {{-- Footer --}}
-        <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+        <div class="px-6 py-3.5 bg-slate-50 flex justify-end shrink-0">
             <button type="button" onclick="closeTestScoreModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition">
                 Selesai / Tutup
             </button>
@@ -480,13 +478,13 @@
         const contentImport = document.getElementById('tab-content-import');
 
         if (tab === 'inline') {
-            btnInline.className = 'pb-3 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition';
-            btnImport.className = 'pb-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+            btnInline.className = 'px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 transition';
+            btnImport.className = 'px-3 py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition';
             contentInline.classList.remove('hidden');
             contentImport.classList.add('hidden');
         } else {
-            btnImport.className = 'pb-3 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-700 transition';
-            btnInline.className = 'pb-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+            btnImport.className = 'px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 transition';
+            btnInline.className = 'px-3 py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition';
             contentImport.classList.remove('hidden');
             contentInline.classList.add('hidden');
         }

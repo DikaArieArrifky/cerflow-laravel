@@ -29,22 +29,19 @@
     }
 </style>
 
-<div class="px-6 py-4 flex flex-wrap justify-between items-center bg-white border-b border-slate-200 gap-4">
+<div class="px-6 py-4 flex flex-wrap justify-between items-center bg-white gap-4">
     <div>
         <div class="flex items-center gap-2">
             <h2 class="text-xl font-bold text-slate-900 tracking-tight">
                 Preview Map: <span class="text-primary-600">{{ $map->title }}</span>
             </h2>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
                 ✓ Solusi Kunci Triplet
             </span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">
-            Pratinjau struktur hubungan Claim, Evidence, dan Reasoning yang benar untuk materi ini.
-        </p>
     </div>
     <div class="flex items-center gap-2.5">
-        <button type="button" onclick="autoArrange()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition shadow-sm" title="Rapikan posisi kartu">
+        <button type="button" onclick="autoArrange()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-700 hover:bg-slate-50 transition shadow-sm" title="Rapikan posisi kartu">
             <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
             <span>Rapikan Posisi</span>
         </button>
@@ -63,10 +60,10 @@
         <g id="line-group"></g>
     </svg>
     
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1600px] mx-auto h-full relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full h-full relative z-10">
         <!-- Claims Column -->
-        <div class="flex flex-col bg-white rounded-xl border border-slate-200 border-t-4 border-t-primary-600 shadow-sm overflow-hidden">
-            <div class="px-4 py-3 bg-slate-50/75 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex flex-col bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50/75 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-primary-600"></span>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-primary-900">1. CLAIM</h4>
@@ -77,8 +74,8 @@
         </div>
         
         <!-- Evidences Column -->
-        <div class="flex flex-col bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 shadow-sm overflow-hidden">
-            <div class="px-4 py-3 bg-slate-50/75 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex flex-col bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50/75 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900">2. EVIDENCE</h4>
@@ -89,8 +86,8 @@
         </div>
         
         <!-- Reasonings Column -->
-        <div class="flex flex-col bg-white rounded-xl border border-slate-200 border-t-4 border-t-violet-600 shadow-sm overflow-hidden">
-            <div class="px-4 py-3 bg-slate-50/75 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex flex-col bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50/75 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-violet-900">3. REASONING</h4>
@@ -138,7 +135,7 @@
                 if (!t) return '';
                 
                 return `
-                <div id="${id}" data-kind="${type}" class="card-item bg-white border-2 border-slate-200 p-5 mb-4 relative" style="opacity: 0.95;">
+                <div id="${id}" data-kind="${type}" class="card-item bg-white p-5 mb-4 relative" style="opacity: 0.95;">
                     <div class="card-handle cursor-move">
                         <p class="text-sm leading-relaxed text-slate-700 font-medium">${t[type]}</p>
                     </div>

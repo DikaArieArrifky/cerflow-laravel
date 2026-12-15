@@ -4,22 +4,19 @@
 ])
 
 @section('student_content')
-<div class="max-w-6xl w-full mx-auto px-6 py-8">
+<div class="w-full px-4 md:px-8 py-8">
     <div class="mb-8">
         <span class="sr-only">Riwayat Pembelajaran</span>
         <h2 class="text-2xl font-bold tracking-tight text-slate-900">
             Hasil <span class="text-primary-600">Sebelumnya</span>
         </h2>
-        <p class="text-sm text-slate-500 mt-1">
-            Riwayat dan perolehan skor rekonstruksi CER yang telah Anda selesaikan.
-        </p>
     </div>
 
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse whitespace-nowrap" id="history-table">
                 <thead>
-                    <tr class="bg-slate-50/75 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                    <tr class="bg-slate-50/75 text-xs font-semibold text-slate-600">
                         <th class="py-3.5 px-5 cursor-pointer hover:text-primary-600 transition" onclick="sortTable(0)">
                             <div class="flex items-center gap-1.5">
                                 <span>Sesi</span>
@@ -47,7 +44,7 @@
                         <th class="py-3.5 px-5 text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 text-sm" id="table-body">
+                <tbody class="text-sm" id="table-body">
                     @forelse($scores as $s)
                         <tr class="hover:bg-slate-50/75 transition group" data-full-date="{{ $s->submitted_at ? $s->submitted_at->toIso8601String() : '' }}">
                             <td class="py-3.5 px-5 font-mono text-xs font-medium text-slate-500">
@@ -62,13 +59,13 @@
                             <td class="py-3.5 px-5 text-center">
                                 @php
                                     $scoreVal = (float) $s->score;
-                                    $badgeClass = $scoreVal >= 80 
-                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                                        : ($scoreVal >= 60 
-                                            ? 'bg-amber-50 text-amber-700 border-amber-200' 
-                                            : 'bg-rose-50 text-rose-700 border-rose-200');
+                                    $badgeClass = $scoreVal >= 80
+                                        ? 'bg-emerald-50 text-emerald-700'
+                                        : ($scoreVal >= 60
+                                            ? 'bg-amber-50 text-amber-700'
+                                            : 'bg-rose-50 text-rose-700');
                                 @endphp
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $badgeClass }}">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $badgeClass }}">
                                     {{ $scoreVal }}%
                                 </span>
                             </td>
@@ -110,11 +107,11 @@
 <script>
     const tableBody = document.getElementById('table-body');
     const rows = Array.from(tableBody.getElementsByTagName('tr'));
-    
+
     let sortDirection = 1;
     function sortTable(columnIndex) {
         if(rows.length === 0 || rows[0].children.length < 5) return;
-        
+
         sortDirection *= -1;
         const sortedRows = rows.filter(r => r.children.length >= 5).sort((a, b) => {
             let aText = a.children[columnIndex].innerText.trim();
@@ -125,7 +122,7 @@
                 let numB = parseFloat(bText.replace(/[^0-9.-]+/g, "") || 0);
                 return (numA - numB) * sortDirection;
             }
-            
+
             if (columnIndex === 2) {
                 let dateA = new Date(a.getAttribute('data-full-date')).getTime();
                 let dateB = new Date(b.getAttribute('data-full-date')).getTime();

@@ -1,7 +1,6 @@
 @extends('layouts.admin', [
     'pageTitle'    => 'Materi Pembelajaran - CERFlow',
     'pageHeader'   => 'Materi Pembelajaran',
-    'pageSubtitle' => 'Kelola modul Claim, Evidence, dan Reasoning untuk proses pembelajaran siswa.'
 ])
 
 @section('topbar_actions')
@@ -14,12 +13,12 @@
 @endsection
 
 @section('admin_content')
-<div class="max-w-7xl mx-auto space-y-6">
+<div class="w-full space-y-6">
     {{-- Search Toolbar & Filter --}}
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-xl shadow-sm">
         <div class="relative flex-1 max-w-md">
             <input type="text" id="hub-search" placeholder="Cari judul materi..." 
-                   class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                   class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
             </svg>
@@ -42,7 +41,7 @@
     {{-- Cards Grid --}}
     <div id="hub-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($maps as $m)
-        <div class="map-card bg-white border border-slate-200 rounded-xl shadow-sm hover:border-slate-300 hover:shadow-md transition-all flex flex-col overflow-hidden"
+        <div class="map-card bg-white rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden"
              data-id="{{ $m->id }}"
              data-title="{{ strtolower($m->title) }}">
             
@@ -61,14 +60,14 @@
                 </h3>
 
                 {{-- Badges / Status --}}
-                <div class="flex flex-wrap items-center gap-2 mt-auto pt-4 border-t border-slate-100">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                <div class="flex flex-wrap items-center gap-2 mt-auto pt-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-50 text-indigo-700">
                         <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
                         {{ $m->triplets_count }} Triplet CER
                     </span>
 
                     @if($m->allow_feedback)
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700">
                         Feedback Aktif
                     </span>
                     @else
@@ -78,7 +77,7 @@
                     @endif
 
                     @if(!empty($m->reading_text) && $m->allow_reading)
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700">
                         Bacaan Aktif
                     </span>
                     @endif
@@ -86,27 +85,27 @@
             </div>
 
             {{-- Card Action Bar --}}
-            <div class="px-6 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="px-6 py-3 bg-slate-50/80 flex items-center justify-between gap-2">
                 <a href="{{ route('admin.studio', ['edit_id' => $m->id]) }}" 
-                   class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition-colors shadow-2xs">
+                   class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition-colors shadow-2xs">
                     Edit
                 </a>
 
                 <div class="flex items-center gap-2">
                     <a href="{{ route('admin.preview', $m->id) }}" target="_blank" 
-                       class="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors shadow-2xs">
+                       class="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-white rounded-lg hover:bg-slate-100 transition-colors shadow-2xs">
                         Preview
                     </a>
 
                     <button type="button" onclick="confirmDeleteMap({{ $m->id }}, '{{ addslashes($m->title) }}')"
-                            class="px-3 py-1.5 text-xs font-semibold text-red-600 bg-white border border-red-200 rounded-lg hover:bg-red-50 transition-colors shadow-2xs">
+                            class="px-3 py-1.5 text-xs font-semibold text-red-600 bg-white rounded-lg hover:bg-red-50 transition-colors shadow-2xs">
                         Hapus
                     </button>
                 </div>
             </div>
         </div>
         @empty
-        <div class="col-span-full py-16 text-center bg-white border border-dashed border-slate-200 rounded-xl">
+        <div class="col-span-full py-16 text-center bg-white rounded-xl">
             <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
@@ -124,7 +123,7 @@
 
 {{-- Delete Confirmation Modal --}}
 <div id="delete-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,7 +137,7 @@
         </div>
         <p class="text-sm text-slate-600 mb-6">Materi <span id="delete-map-title" class="font-semibold text-slate-900"></span> dan seluruh triplet terkait akan dihapus secara permanen.</p>
         <div class="flex justify-end gap-3">
-            <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+            <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-white rounded-lg hover:bg-slate-50 transition-colors">
                 Batal
             </button>
             <button type="button" id="confirm-delete-btn" onclick="executeDeleteMap()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors shadow-sm">

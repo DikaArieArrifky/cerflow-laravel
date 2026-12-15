@@ -143,7 +143,7 @@ function render() {
 
     triplets.forEach((t, i) => {
         const tr = document.createElement('tr');
-        tr.className = 'border-b hover:bg-slate-50 transition-colors';
+        tr.className = 'hover:bg-slate-50 transition-colors';
         
         tr.innerHTML = `
             <td class="p-4 align-top text-slate-700 leading-relaxed">${escapeHtml(t.claim)}</td>
@@ -289,7 +289,7 @@ function renderMapList(maps) {
     }
 
     list.innerHTML = maps.map(m => `
-        <div class="sidebar-item p-4 border-b flex justify-between items-center group cursor-pointer transition-all hover:bg-indigo-50 ${currentMapId == m.id ? 'bg-blue-50 border-l-4 border-l-blue-600' : ''}" data-map-id="${m.id}" onclick="editMap(${m.id})">
+        <div class="sidebar-item p-4 flex justify-between items-center group cursor-pointer transition-all hover:bg-indigo-50 ${currentMapId == m.id ? 'bg-blue-50' : ''}" data-map-id="${m.id}" onclick="editMap(${m.id})">
             <div>
                 <div class="flex items-center gap-2">
                     <div class="text-[10px] font-bold text-indigo-500 uppercase">Map ID: ${m.id}</div>

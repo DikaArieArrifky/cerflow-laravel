@@ -1,7 +1,6 @@
 @extends('layouts.admin', [
     'pageTitle'    => 'Log Aktivitas - CERFlow',
     'pageHeader'   => 'Log Aktivitas',
-    'pageSubtitle' => 'Aktivitas mahasiswa selama proses rekonstruksi CER.'
 ])
 
 @section('topbar_actions')
@@ -14,14 +13,14 @@
 @endsection
 
 @section('admin_content')
-<div class="max-w-7xl mx-auto space-y-6">
+<div class="w-full space-y-6">
     <span class="sr-only">Interaction Log Analytics</span>
 
     {{-- Single Horizontal Filter Bar --}}
-    <form method="GET" action="{{ route('admin.logs') }}" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+    <form method="GET" action="{{ route('admin.logs') }}" class="bg-white p-4 rounded-xl shadow-sm flex flex-wrap items-center gap-3">
         <div class="flex-1 min-w-[180px]">
             <label for="filter-materi" class="sr-only">Filter Materi</label>
-            <select name="materi" id="filter-materi" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 font-medium text-slate-700">
+            <select name="materi" id="filter-materi" class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none font-medium text-slate-700">
                 <option value="">Semua Materi</option>
                 @foreach($loggedMaps as $map)
                     <option value="{{ $map->title }}" {{ $filters['materi'] === $map->title ? 'selected' : '' }}>
@@ -34,19 +33,19 @@
         <div class="flex-1 min-w-[180px]">
             <label for="filter-siswa" class="sr-only">Filter Siswa</label>
             <input type="text" id="filter-siswa" name="siswa" value="{{ $filters['siswa'] }}" placeholder="Cari nama / username..." 
-                   class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 text-slate-700">
+                   class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none text-slate-700">
         </div>
 
         <div class="w-40">
             <label class="sr-only">Waktu Mulai</label>
             <input type="date" name="start" value="{{ $filters['start'] }}" 
-                   class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 text-slate-700">
+                   class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none text-slate-700">
         </div>
 
         <div class="w-40">
             <label class="sr-only">Waktu Selesai</label>
             <input type="date" name="end" value="{{ $filters['end'] }}" 
-                   class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 text-slate-700">
+                   class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none text-slate-700">
         </div>
 
         <div class="flex items-center gap-2">
@@ -60,11 +59,11 @@
     </form>
 
     @if($reviewSessions->isNotEmpty())
-        <section class="mb-6 rounded-xl border border-amber-200 bg-white p-4" aria-labelledby="review-heading">
+        <section class="mb-6 rounded-xl bg-white p-4" aria-labelledby="review-heading">
             <h2 id="review-heading" class="text-sm font-bold text-slate-900">Perlu ditinjau ({{ $reviewSessions->count() }} sesi)</h2>
             <p class="mt-1 mb-3 text-xs text-slate-600">Halaman tersembunyi minimal 3 detik sebanyak 3 kali atau lebih. Periksa konteksnya sebelum menyimpulkan adanya kecurangan.</p>
             @foreach($reviewSessions as $review)
-                <details class="border-t border-slate-200 py-3 text-sm">
+                <details class="py-3 text-sm">
                     <summary class="cursor-pointer text-slate-700">
                         <strong>{{ $review->user?->namalengkap }} ({{ $review->user?->username }})</strong>
                         · {{ $review->cerMap?->title }} · Sesi #{{ $review->id }}
@@ -83,10 +82,10 @@
     @endif
 
     {{-- Data Table --}}
-    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table id="logs-table" class="w-full text-left text-xs whitespace-nowrap">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
+                <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider">
                     <tr>
                         <th class="py-3 px-3 w-16">Sesi</th>
                         <th class="py-3 px-3">Mahasiswa</th>
@@ -105,7 +104,7 @@
                         <th class="py-3 px-3 text-center w-20">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tbody class="text-slate-700">
                     @forelse($sessionAnalytics as $item)
                         @php
                             $s = $item['session'];
@@ -161,7 +160,7 @@
                             <td class="py-3 px-3 text-center text-slate-600">{{ $a['reading_count'] }}</td>
                             <td class="py-3 px-3 text-center">
                                 <a href="{{ route('admin.logs.show', $s->id) }}" 
-                                   class="px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors">
+                                   class="px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors">
                                     Detail
                                 </a>
                             </td>

@@ -1,19 +1,18 @@
 @extends('layouts.admin', [
     'pageTitle'    => 'User Management - CERFlow',
     'pageHeader'   => 'Pengguna',
-    'pageSubtitle' => 'Kelola akun guru, dosen, dan siswa untuk akses sistem CERFlow.'
 ])
 
 @section('topbar_actions')
 <div class="flex items-center gap-2">
-    <a href="{{ route('admin.users.template') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shadow-2xs">
+    <a href="{{ route('admin.users.template') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white rounded-lg hover:bg-slate-50 transition-colors shadow-2xs">
         <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
         </svg>
         <span>Template CSV</span>
     </a>
 
-    <button type="button" onclick="document.getElementById('csv-input').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shadow-2xs">
+    <button type="button" onclick="document.getElementById('csv-input').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white rounded-lg hover:bg-slate-50 transition-colors shadow-2xs">
         <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
         </svg>
@@ -31,21 +30,21 @@
 @endsection
 
 @section('admin_content')
-<div class="max-w-6xl mx-auto space-y-6">
+<div class="w-full space-y-6">
 
     {{-- Toolbar: Search & Role Filter --}}
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-xl shadow-sm">
         <div class="flex flex-1 items-center gap-3">
             <div class="relative flex-1 max-w-sm">
                 <input type="text" id="search-input" oninput="renderUsers()" placeholder="Cari nama atau username..." 
-                       class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                       class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
             </div>
 
             <select id="role-filter" onchange="renderUsers()" 
-                    class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors font-medium text-slate-700">
+                    class="px-3 py-2 text-sm bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors font-medium text-slate-700">
                 <option value="all">Semua Role</option>
                 <option value="guru">Guru (Admin)</option>
                 <option value="siswa">Siswa</option>
@@ -58,10 +57,10 @@
     </div>
 
     {{-- Users Table --}}
-    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
+                <thead class="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider">
                     <tr>
                         <th class="py-3.5 px-4 w-16">ID</th>
                         <th class="py-3.5 px-4">Nama Lengkap</th>
@@ -71,14 +70,14 @@
                         <th class="py-3.5 px-4 text-right w-36">Aksi</th>
                     </tr>
                 </thead>
-                <tbody id="user-table-body" class="divide-y divide-slate-100 text-slate-700">
+                <tbody id="user-table-body" class="text-slate-700">
                     @forelse ($users ?? [] as $u)
                         <tr class="hover:bg-slate-50/80 transition-colors">
                             <td class="py-3.5 px-4 text-slate-400 font-mono">#{{ $u->id }}</td>
                             <td class="py-3.5 px-4 font-semibold text-slate-900">{{ $u->namalengkap }}</td>
                             <td class="py-3.5 px-4 font-mono text-indigo-600">{{ $u->username }}</td>
                             <td class="py-3.5 px-4 text-center">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold {{ $u->role === 'guru' ? 'bg-indigo-50 text-indigo-700 border border-indigo-100' : 'bg-slate-100 text-slate-700' }}">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold {{ $u->role === 'guru' ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-700' }}">
                                     {{ $u->role }}
                                 </span>
                             </td>
@@ -86,10 +85,10 @@
                                 {{ $u->gemini_api_key ? substr($u->gemini_api_key, 0, 8) . '••••••••' : '-' }}
                             </td>
                             <td class="py-3.5 px-4 text-right">
-                                <button type="button" onclick="editUser({{ $u->id }})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded hover:bg-slate-100 transition-colors mr-1.5">
+                                <button type="button" onclick="editUser({{ $u->id }})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white rounded hover:bg-slate-100 transition-colors mr-1.5">
                                     Edit
                                 </button>
-                                <button type="button" onclick="deleteUser({{ $u->id }})" class="px-2.5 py-1 text-xs font-medium text-red-600 bg-white border border-red-200 rounded hover:bg-red-50 transition-colors">
+                                <button type="button" onclick="deleteUser({{ $u->id }})" class="px-2.5 py-1 text-xs font-medium text-red-600 bg-white rounded hover:bg-red-50 transition-colors">
                                     Hapus
                                 </button>
                             </td>
@@ -109,8 +108,8 @@
 
 {{-- User Modal (Create & Edit) --}}
 <div id="user-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+    <div class="bg-white rounded-xl max-w-md w-full shadow-xl overflow-hidden">
+        <div class="px-6 py-4 flex items-center justify-between bg-slate-50">
             <h3 id="modal-title" class="text-sm font-semibold text-slate-900">Tambah Pengguna Baru</h3>
             <button type="button" onclick="closeUserModal()" class="text-slate-400 hover:text-slate-600">✕</button>
         </div>
@@ -123,7 +122,7 @@
                     Username <span class="text-red-500">*</span>
                 </label>
                 <input type="text" id="user-username" required placeholder="Contoh: siswa1" 
-                       class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                       class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors">
             </div>
 
             <div>
@@ -131,7 +130,7 @@
                     Nama Lengkap <span class="text-red-500">*</span>
                 </label>
                 <input type="text" id="user-namalengkap" required placeholder="Contoh: Budi Santoso" 
-                       class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                       class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors">
             </div>
 
             <div>
@@ -139,7 +138,7 @@
                     Role <span class="text-red-500">*</span>
                 </label>
                 <select id="user-role" required 
-                        class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                        class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors">
                     <option value="siswa">Siswa (Mahasiswa)</option>
                     <option value="guru">Guru (Dosen / Admin)</option>
                 </select>
@@ -150,7 +149,7 @@
                     Password <span id="password-hint" class="text-slate-400 font-normal">(wajib untuk baru)</span>
                 </label>
                 <input type="password" id="user-password" placeholder="••••••••" 
-                       class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                       class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors">
             </div>
 
             <div id="gemini-key-group">
@@ -158,10 +157,10 @@
                     Gemini API Key (Opsional)
                 </label>
                 <input type="password" id="user-gemini-key" placeholder="AIzaSy..." 
-                       class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                       class="w-full px-3 py-2 text-xs bg-slate-50 rounded-lg focus:outline-none focus:bg-white transition-colors">
             </div>
 
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+            <div class="pt-4 flex items-center justify-end gap-3">
                 <button type="button" onclick="closeUserModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-800">
                     Batal
                 </button>
@@ -206,7 +205,7 @@
                 <td class="py-3.5 px-4 font-semibold text-slate-900">${escapeHtml(u.namalengkap)}</td>
                 <td class="py-3.5 px-4 font-mono text-indigo-600">${escapeHtml(u.username)}</td>
                 <td class="py-3.5 px-4 text-center">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${u.role === 'guru' ? 'bg-indigo-50 text-indigo-700 border border-indigo-100' : 'bg-slate-100 text-slate-700'}">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${u.role === 'guru' ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-700'}">
                         ${u.role}
                     </span>
                 </td>
@@ -214,10 +213,10 @@
                     ${u.gemini_api_key ? escapeHtml(u.gemini_api_key.substring(0, 8)) + '••••••••' : '-'}
                 </td>
                 <td class="py-3.5 px-4 text-right">
-                    <button type="button" onclick="editUser(${u.id})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded hover:bg-slate-100 transition-colors mr-1.5">
+                    <button type="button" onclick="editUser(${u.id})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white rounded hover:bg-slate-100 transition-colors mr-1.5">
                         Edit
                     </button>
-                    <button type="button" onclick="deleteUser(${u.id})" class="px-2.5 py-1 text-xs font-medium text-red-600 bg-white border border-red-200 rounded hover:bg-red-50 transition-colors">
+                    <button type="button" onclick="deleteUser(${u.id})" class="px-2.5 py-1 text-xs font-medium text-red-600 bg-white rounded hover:bg-red-50 transition-colors">
                         Hapus
                     </button>
                 </td>

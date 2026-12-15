@@ -1,15 +1,13 @@
 @extends('layouts.admin', [
     'pageTitle'    => 'Dashboard',
     'pageHeader'   => 'Dashboard',
-    'pageSubtitle' => 'Ringkasan aktivitas pembelajaran dan pemantauan argumentasi CER.'
 ])
 
 @section('admin_content')
-<div class="max-w-7xl mx-auto space-y-8">
+<div class="w-full space-y-8">
 
     <section class="sea-header">
         <h2>Halo, {{ auth()->user()->namalengkap }}</h2>
-        <p>Pantau kegiatan siswa dan siapkan materi pembelajaran.</p>
         <a href="{{ route('admin.studio') }}" class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -20,7 +18,7 @@
     {{-- Summary Cards (Max 4) --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {{-- Card 1: Total Materi --}}
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:border-slate-300 transition-colors">
+        <div class="bg-white rounded-xl p-5 shadow-sm transition-colors">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Materi</span>
                 <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -36,7 +34,7 @@
         </div>
 
         {{-- Card 2: Total Siswa --}}
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:border-slate-300 transition-colors">
+        <div class="bg-white rounded-xl p-5 shadow-sm transition-colors">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Siswa</span>
                 <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -52,7 +50,7 @@
         </div>
 
         {{-- Card 3: Total Sesi --}}
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:border-slate-300 transition-colors">
+        <div class="bg-white rounded-xl p-5 shadow-sm transition-colors">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Sesi Belajar</span>
                 <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
@@ -68,7 +66,7 @@
         </div>
 
         {{-- Card 4: Submission --}}
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:border-slate-300 transition-colors">
+        <div class="bg-white rounded-xl p-5 shadow-sm transition-colors">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Jawaban Terkumpul</span>
                 <div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center">
@@ -87,8 +85,8 @@
     {{-- Two Column Section: Recent Activities & Recent Submissions --}}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {{-- Recent Student Activities --}}
-        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="px-6 py-4 flex items-center justify-between">
                 <div>
                     <h2 class="text-sm font-semibold text-slate-900">Aktivitas Belajar Terkini</h2>
                     <p class="text-xs text-slate-500">Pergerakan dan interaksi kanvas siswa</p>
@@ -98,7 +96,7 @@
 
             <div class="p-6 flex-1">
                 @if($recentActivities->count() > 0)
-                <ul class="divide-y divide-slate-100">
+                <ul>
                     @foreach($recentActivities as $log)
                     <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between">
                         <div class="flex items-center gap-3">
@@ -123,8 +121,8 @@
         </div>
 
         {{-- Recent Submissions --}}
-        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="px-6 py-4 flex items-center justify-between">
                 <div>
                     <h2 class="text-sm font-semibold text-slate-900">Pengumpulan Nilai Terkini</h2>
                     <p class="text-xs text-slate-500">Hasil skor rekonstruksi CER mahasiswa</p>
@@ -134,7 +132,7 @@
 
             <div class="p-6 flex-1">
                 @if($recentSubmissions->count() > 0)
-                <ul class="divide-y divide-slate-100">
+                <ul>
                     @foreach($recentSubmissions as $score)
                     <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between">
                         <div>
@@ -142,7 +140,7 @@
                             <div class="text-[11px] text-slate-400 mt-0.5">{{ $score->cerMap?->title ?? 'Materi' }} &bull; {{ $score->submitted_at?->format('d M H:i') }}</div>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold {{ (float)$score->score >= 80 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : ((float)$score->score >= 60 ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-red-50 text-red-700 border border-red-200') }}">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold {{ (float)$score->score >= 80 ? 'bg-emerald-50 text-emerald-700' : ((float)$score->score >= 60 ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-red-700') }}">
                                 {{ (float)$score->score }}%
                             </span>
                             <a href="{{ route('map.view', $score->id) }}" class="text-xs font-medium text-indigo-600 hover:underline">Lihat Map</a>

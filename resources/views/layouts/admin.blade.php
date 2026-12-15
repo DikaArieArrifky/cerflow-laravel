@@ -4,13 +4,11 @@
 <div class="flex h-dvh overflow-hidden bg-slate-50">
     {{-- Left Sidebar (250px) --}}
     <button hidden id="nav-shade" aria-label="Tutup menu"></button>
-    <aside id="teacher-nav" class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 z-30 select-none">
-        {{-- Branding --}}
-        <div class="h-16 px-6 border-b border-slate-100 flex items-center justify-between">
-            <a aria-label="CERFlow" href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 group">
-                <img src="{{ asset('cerflow.png') }}" alt="" width="32" height="32" class="rounded-lg">
-                <span class="text-lg font-semibold tracking-tight">CERFlow</span>
-            </a>
+    <aside id="teacher-nav" class="w-64 bg-white flex flex-col shrink-0 z-30 select-none">
+        <div id="nav-heading" class="min-h-16 px-4 py-3 flex items-center gap-3 shrink-0">
+            <button id="nav-switch" aria-controls="teacher-nav" aria-label="Buka atau ciutkan menu">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M8 3v14"/></svg>
+            </button>
         </div>
 
         {{-- Navigation Menu --}}
@@ -92,7 +90,7 @@
         </div>
 
         {{-- User Info & Logout --}}
-        <div class="p-3 border-t border-slate-100 bg-slate-50/50">
+        <div class="p-3 bg-slate-50/50">
             @if(auth()->check())
             <div class="px-2 py-2 mb-2">
                 <div class="text-[10px] text-slate-400 font-medium">Login as:</div>
@@ -109,7 +107,7 @@
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button title="Keluar" type="submit" class="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-100">
+                <button title="Keluar" type="submit" class="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
                     </svg>
@@ -126,26 +124,17 @@
     {{-- Main Column: Topbar + Page Content --}}
     <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
 
-        <header id="teacher-bar" class="min-h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between shrink-0">
-            <button id="nav-switch" aria-controls="teacher-nav" aria-label="Buka atau ciutkan menu">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M8 3v14"/></svg>
-            </button>
-            <div class="flex-1">
-                <h1 class="text-lg font-bold text-slate-900 leading-tight">
-                    {{ $pageHeader ?? $pageTitle ?? 'Dashboard' }}
-                </h1>
-                @if(isset($pageSubtitle))
-                <p class="text-xs text-slate-500 mt-0.5">{{ $pageSubtitle }}</p>
-                @endif
-            </div>
-
+        <header id="teacher-bar" class="min-h-16 bg-white px-8 flex items-center justify-between shrink-0">
+            <a aria-label="CERFlow" href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 mr-auto shrink-0">
+                <img src="{{ asset('cerflow.png') }}" alt="" width="32" height="32" class="rounded-lg">
+                <span class="text-lg font-semibold tracking-tight">CERFlow</span>
+            </a>
             <div class="flex items-center gap-4">
                 @yield('topbar_actions')
 
-                <div class="h-8 w-px bg-slate-200"></div>
 
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center text-xs font-semibold">
+                    <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-semibold">
                         {{ strtoupper(substr(auth()->user()->namalengkap ?? 'A', 0, 1)) }}
                     </div>
                     <span class="text-sm font-medium text-slate-700 hidden md:inline">
@@ -157,6 +146,11 @@
 
         {{-- Main Page Scrollable Content --}}
         <main class="flex-1 overflow-y-auto p-4 md:p-8">
+            <div id="page-intro">
+                <h1 id="page-heading" class="text-lg font-bold text-slate-900 leading-tight">
+                    {{ $pageHeader ?? $pageTitle ?? 'Dashboard' }}
+                </h1>
+            </div>
             @yield('admin_content')
         </main>
     </div>

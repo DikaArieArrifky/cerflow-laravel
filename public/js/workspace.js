@@ -2,21 +2,32 @@ const sidebar = document.getElementById('teacher-nav');
 if (sidebar) {
     const toggle = document.getElementById('nav-switch');
     const shade = document.getElementById('nav-shade');
+    const navHeading = document.getElementById('nav-heading');
+    const bar = document.getElementById('teacher-bar');
+    const title = document.getElementById('page-heading');
+    const intro = document.getElementById('page-intro');
     const narrow = matchMedia('(max-width:899px)');
     sidebar.querySelectorAll('nav a').forEach(link => {
         if (link.classList.contains('bg-indigo-50')) link.setAttribute('aria-current', 'page');
     });
     let compact = location.pathname.endsWith('/studio') || localStorage.getItem('cerflow.compact') === 'yes';
     function updateMenu(open = false) {
+        const expanded = narrow.matches ? open : !compact;
+        const restoreFocus = sidebar.contains(document.activeElement) || document.activeElement === toggle;
+        const toggleHost = narrow.matches && !open ? bar : navHeading;
+        if (toggle.parentElement !== toggleHost) toggleHost.prepend(toggle);
+        if (expanded) navHeading.append(title);
+        else intro.prepend(title);
         sidebar.classList.toggle('compact', !narrow.matches && compact);
         sidebar.classList.toggle('open', open);
         shade.hidden = !open;
         sidebar.nextElementSibling.inert = open;
-        toggle.setAttribute('aria-expanded', narrow.matches ? open : !compact);
-        if (open) sidebar.querySelector('a').focus();
+        toggle.setAttribute('aria-expanded', expanded);
+        toggle.setAttribute('aria-label', expanded ? 'Tutup menu' : 'Buka menu');
+        if (open || restoreFocus) toggle.focus({ preventScroll: true });
     }
     toggle.onclick = () => {
-        if (narrow.matches) return updateMenu(true);
+        if (narrow.matches) return updateMenu(shade.hidden);
         compact = !compact;
         localStorage.setItem('cerflow.compact', compact ? 'yes' : 'no');
         updateMenu();

@@ -1,6 +1,5 @@
 @extends('layouts.admin', [
     'pageTitle' => 'Laporan Nilai',
-    'pageSubtitle' => 'Laporan hasil belajar dan analisis perolehan skor mahasiswa',
     'navContext' => 'report'
 ])
 
@@ -18,7 +17,7 @@
     <span class="sr-only">Performance Analytics</span>
 
     <!-- Horizontal Filter Toolbar -->
-    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+    <div class="bg-white p-5 rounded-xl shadow-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
             <div>
                 <label for="filter-student" class="block text-xs font-semibold text-slate-600 mb-1.5">Filter Nama Siswa</label>
@@ -26,13 +25,13 @@
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </span>
-                    <input type="text" id="filter-student" placeholder="Cari nama / username..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition">
+                    <input type="text" id="filter-student" placeholder="Cari nama / username..." class="w-full pl-9 pr-3 py-2 bg-slate-50 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition">
                 </div>
             </div>
 
             <div>
                 <label for="filter-module" class="block text-xs font-semibold text-slate-600 mb-1.5">Filter Materi</label>
-                <select id="filter-module" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition">
+                <select id="filter-module" class="w-full px-3 py-2 bg-slate-50 rounded-lg text-sm text-slate-800 focus:outline-none transition">
                     <option value="">Semua Materi</option>
                     @foreach ($uniqueModules as $mod)
                         <option value="{{ $mod }}">{{ $mod }}</option>
@@ -42,12 +41,12 @@
 
             <div>
                 <label for="filter-id" class="block text-xs font-semibold text-slate-600 mb-1.5">Map / Session ID</label>
-                <input type="text" id="filter-id" placeholder="Contoh: 12 atau S-5" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition">
+                <input type="text" id="filter-id" placeholder="Contoh: 12 atau S-5" class="w-full px-3 py-2 bg-slate-50 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition">
             </div>
 
             <div>
                 <label for="filter-date" class="block text-xs font-semibold text-slate-600 mb-1.5">Tanggal Submit</label>
-                <input type="date" id="filter-date" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition">
+                <input type="date" id="filter-date" class="w-full px-3 py-2 bg-slate-50 rounded-lg text-sm text-slate-800 focus:outline-none transition">
             </div>
 
             <div class="flex gap-2">
@@ -62,11 +61,11 @@
     </div>
 
     <!-- Reports Table Card -->
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse whitespace-nowrap" id="reports-table">
                 <thead>
-                    <tr class="bg-slate-50/75 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                    <tr class="bg-slate-50/75 text-xs font-semibold text-slate-600">
                         <th class="py-3.5 px-4 cursor-pointer hover:text-primary-600 transition" onclick="sortTable(0)">
                             <div class="flex items-center gap-1.5">
                                 <span>Map ID</span>
@@ -106,9 +105,9 @@
                         <th class="py-3.5 px-4 text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 text-sm" id="table-body">
+                <tbody class="text-sm" id="table-body">
                     @forelse($reports as $r)
-                        <tr class="hover:bg-slate-50/75 transition group" 
+                        <tr class="hover:bg-slate-50/75 transition group"
                             data-date="{{ $r->submitted_at ? $r->submitted_at->format('Y-m-d') : '' }}"
                             data-full-date="{{ $r->submitted_at ? $r->submitted_at->toIso8601String() : '' }}">
                             <td class="py-3 px-4 font-mono font-medium text-primary-600">
@@ -129,13 +128,13 @@
                             <td class="py-3 px-4 text-center">
                                 @php
                                     $scoreVal = (float) $r->score;
-                                    $badgeClass = $scoreVal >= 80 
-                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                                        : ($scoreVal >= 60 
-                                            ? 'bg-amber-50 text-amber-700 border-amber-200' 
-                                            : 'bg-rose-50 text-rose-700 border-rose-200');
+                                    $badgeClass = $scoreVal >= 80
+                                        ? 'bg-emerald-50 text-emerald-700'
+                                        : ($scoreVal >= 60
+                                            ? 'bg-amber-50 text-amber-700'
+                                            : 'bg-rose-50 text-rose-700');
                                 @endphp
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $badgeClass }}">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $badgeClass }}">
                                     {{ $scoreVal }}%
                                 </span>
                             </td>
@@ -188,7 +187,7 @@
 <script>
     const tableBody = document.getElementById('table-body');
     const rows = Array.from(tableBody.getElementsByTagName('tr'));
-    
+
     // Filtering Logic
     const studentInput = document.getElementById('filter-student');
     const moduleInput = document.getElementById('filter-module');
@@ -216,7 +215,7 @@
             const sessionText = row.children[1].innerText.toLowerCase();
             const studentText = row.children[2].innerText.toLowerCase();
             const moduleText = row.children[3].innerText.toLowerCase();
-            const dateText = row.getAttribute('data-date'); 
+            const dateText = row.getAttribute('data-date');
 
             const matchesStudent = !studentVal || studentText.includes(studentVal);
             const matchesModule = !moduleVal || moduleText.includes(moduleVal);
@@ -250,7 +249,7 @@
             if (columnIndex === 4) {
                 return (parseFloat(aText.replace(/[^0-9.]/g, '') || 0) - parseFloat(bText.replace(/[^0-9.]/g, '') || 0)) * sortDirection;
             }
-            
+
             if (columnIndex === 5) {
                 return (new Date(a.getAttribute('data-full-date')) - new Date(b.getAttribute('data-full-date'))) * sortDirection;
             }
@@ -265,19 +264,19 @@
     function exportToExcel() {
         const data = [];
         data.push(['Map ID', 'Session ID', 'Materi', 'Username', 'Nama Lengkap', 'Skor (%)', 'Waktu Submit']);
-        
+
         rows.forEach(row => {
             if (row.style.display === 'none') return;
             if (row.children.length < 5) return;
 
             const mapId = row.children[0].innerText.trim().replace('#', '');
             const sessionId = row.children[1].innerText.trim().replace('#S-', '');
-            
+
             const namaLengkapEl = row.children[2].querySelector('span.text-slate-800, span.font-medium');
             const usernameEl = row.children[2].querySelector('span.text-slate-400');
             const namaLengkap = namaLengkapEl ? namaLengkapEl.innerText.trim() : '';
             const username = usernameEl ? usernameEl.innerText.replace(/user:\s*/i, '').trim() : '';
-            
+
             const materi = row.children[3].innerText.trim();
             const skor = row.children[4].innerText.trim().replace('%', '');
             const waktuSubmit = row.children[5].innerText.trim();
