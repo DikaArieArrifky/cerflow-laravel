@@ -4,7 +4,7 @@
 ])
 
 @section('student_content')
-<div class="max-w-6xl w-full mx-auto px-6 py-8">
+<div class="w-full px-4 md:px-8 py-8">
     <div class="mb-8">
         <span class="sr-only">Riwayat Pembelajaran</span>
         <h2 class="text-2xl font-bold tracking-tight text-slate-900">

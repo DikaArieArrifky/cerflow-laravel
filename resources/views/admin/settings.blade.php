@@ -6,7 +6,7 @@
 ])
 
 @section('admin_content')
-<div class="max-w-2xl">
+<div class="w-full">
     <span class="sr-only">Pengaturan Aplikasi</span>
     @if (session('status'))
         <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">

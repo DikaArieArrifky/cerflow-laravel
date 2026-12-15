@@ -4,7 +4,7 @@
 ])
 
 @section('student_content')
-<div class="flex-1 w-full max-w-6xl mx-auto px-6 py-10 overflow-y-auto">
+<div class="flex-1 w-full px-4 md:px-8 py-10 overflow-y-auto">
     {{-- Header Discovery --}}
     <section class="sea-header mb-8">
         <h1>Pilihan Topik</h1>

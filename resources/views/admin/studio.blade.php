@@ -38,7 +38,7 @@
 @endsection
 
 @section('admin_content')
-<div class="max-w-6xl mx-auto space-y-8 pb-16">
+<div class="w-full space-y-8 pb-16">
 
     {{-- Card 1: Informasi Modul Materi --}}
     <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-6">

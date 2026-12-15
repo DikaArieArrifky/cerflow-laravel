@@ -31,7 +31,7 @@
 @endsection
 
 @section('admin_content')
-<div class="max-w-6xl mx-auto space-y-6">
+<div class="w-full space-y-6">
 
     {{-- Toolbar: Search & Role Filter --}}
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">

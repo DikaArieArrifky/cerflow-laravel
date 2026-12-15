@@ -63,7 +63,7 @@
         <g id="line-group"></g>
     </svg>
     
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1600px] mx-auto h-full relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full h-full relative z-10">
         <!-- Claims Column -->
         <div class="flex flex-col bg-white rounded-xl border border-slate-200 border-t-4 border-t-primary-600 shadow-sm overflow-hidden">
             <div class="px-4 py-3 bg-slate-50/75 border-b border-slate-100 flex items-center justify-between">

@@ -56,7 +56,7 @@
 {{-- =========================================================================
      VIEW 1: TOPIC DISCOVERY / MODULE SELECTOR
      ========================================================================= --}}
-<div id="view-selector" class="flex-1 w-full max-w-6xl mx-auto px-6 py-10 overflow-y-auto">
+<div id="view-selector" class="flex-1 w-full px-4 md:px-8 py-10 overflow-y-auto">
     {{-- Header --}}
     <section class="sea-header mb-8">
         <h1>Pilihan Topik</h1>
@@ -181,7 +181,7 @@
             <line id="drawing-line" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="6,4" x1="-1000" y1="-1000" x2="-1000" y2="-1000" />
         </svg>
 
-        <div class="max-w-[1500px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+        <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
             {{-- Column 1: CLAIM --}}
             <div class="flex flex-col bg-white rounded-xl border border-slate-200 border-t-4 border-t-primary-600 shadow-sm overflow-hidden">
                 <div class="px-4 py-3 bg-slate-50/75 border-b border-slate-100 flex items-center justify-between">

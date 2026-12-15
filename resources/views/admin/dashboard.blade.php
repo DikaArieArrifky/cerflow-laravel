@@ -5,7 +5,7 @@
 ])
 
 @section('admin_content')
-<div class="max-w-7xl mx-auto space-y-8">
+<div class="w-full space-y-8">
 
     <section class="sea-header">
         <h2>Halo, {{ auth()->user()->namalengkap }}</h2>
