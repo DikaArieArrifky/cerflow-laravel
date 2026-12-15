@@ -1,0 +1,279 @@
+:root {
+    color-scheme: dark;
+    --ink: #09090a;
+    --muted: #c1bfc5;
+    --focus: #9adee7;
+    --sea-glass:
+        radial-gradient(ellipse 94% 74% at 50% 77%,
+            #040406 14%, rgb(4 4 7 / 98%) 34%, rgb(5 5 10 / 88%) 51%,
+            rgb(5 5 10 / 42%) 70%, transparent 95%),
+        linear-gradient(transparent 18%, #07070b 70%),
+        radial-gradient(ellipse 65% 52% at 100% 20%, #a3e4ee, #367fcb 38%, transparent 85%),
+        radial-gradient(ellipse 58% 38% at 4% 0%, #fff4bf 4%, #dfdf76 34%, transparent 88%),
+        linear-gradient(150deg, #99f1b7, #23917d 32%, #122d49 58%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    background: #07070b;
+    color: #fff;
+}
+
+main {
+    display: grid;
+    place-items: center;
+    padding: clamp(88px, 20svh, 200px) clamp(20px, 6vw, 48px) max(32px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, rgb(4 4 7 / 56%) 24%, #07070b 64%), var(--sea-glass);
+}
+
+aside { display: none; }
+
+.brand, h1 { line-height: 2.5rem; }
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -.03em;
+}
+
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+
+aside::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.12' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+    opacity: .48;
+    mix-blend-mode: overlay;
+}
+
+article { width: min(100%, 480px); counter-reset: step; }
+h1, h2, p { margin: 0; }
+h1, h2, form > p, article > p { text-align: center; }
+
+h2 {
+    margin: 20px 0 12px;
+    font-size: clamp(1.875rem, 2.7vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+}
+
+article > p { color: var(--muted); flex: 1; margin-bottom: 20px; }
+details {
+    counter-increment: step;
+    margin: 12px auto 0;
+    width: min(100%, 384px);
+    background: #262528;
+    border-radius: 10px;
+}
+details[open], article:not(:has(details[open])) details:first-of-type {
+    background: white;
+    color: var(--ink);
+    --number-bg: var(--ink);
+    --hover: #155f63;
+}
+summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+    border-radius: inherit;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    font-size: .875rem;
+    border-radius: 50%;
+    background: var(--number-bg, #4b4a4d);
+    color: white;
+}
+summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+details[open] summary::after { transform: rotate(225deg); }
+summary:hover, summary:active { color: var(--hover, var(--focus)); }
+details p {
+    padding: 0 24px 20px 64px;
+    font-size: .9375rem;
+    color: #49474d;
+}
+
+form { width: min(100%, 440px); }
+h1 {
+    font-size: clamp(1.625rem, 7vw, 2rem);
+    letter-spacing: -.035em;
+    font-weight: 500;
+}
+form p { margin: 8px 0 32px; color: var(--muted); text-wrap: balance; }
+
+label {
+    display: block;
+    font-size: .9375rem;
+    font-weight: 500;
+    margin: 24px 0 8px;
+}
+
+input, button {
+    font: inherit;
+    color: inherit;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    background: #1c1c1c;
+    font-size: 16px;
+    border: 1px solid #747478;
+}
+input::placeholder { color: #b4b4b4; font-size: .9375rem; }
+input:focus { background: #222; }
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.password { position: relative; }
+.password input { padding-right: 48px; }
+.password button {
+    position: absolute;
+    inset: 2px 2px 2px auto;
+    width: 44px;
+    color: var(--muted);
+}
+
+.password svg { vertical-align: middle; }
+.password button:hover, .password button:active { background: #333; color: white; }
+input[type="password"] + button .slash { display: none; }
+input::-ms-reveal { display: none; }
+
+button[type="submit"] {
+    width: 100%;
+    height: 52px;
+    margin-top: 32px;
+    background: white;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+button[type="submit"]:hover { background: #e7e7e7; }
+button[type="submit"]:active { background: #ccc; }
+button:disabled { cursor: wait; }
+
+[role="alert"] {
+    color: #ffacae;
+    font-size: 15px;
+    margin-top: -12px;
+}
+
+@media (max-height: 32rem) {
+    main {
+        padding-block: 16px;
+        background: linear-gradient(rgb(4 4 7 / 80%), transparent 80%), var(--sea-glass);
+    }
+    h1 { font-size: 1.625rem; line-height: 2rem; }
+    form p { margin: 4px 0 20px; }
+    label { margin: 16px 0 4px; }
+    input, button[type="submit"] { height: 48px; }
+    button[type="submit"] { margin-top: 20px; }
+    [role="alert"] { margin-top: 0; }
+}
+
+@media (min-width: 56rem) and (min-height: 30rem), (min-width: 64rem) {
+    body {
+        grid-template-columns: 55% 45%;
+        grid-template-rows: minmax(32px, 1fr) auto minmax(32px, 1fr);
+        background: #000;
+    }
+
+    /* Equal outer tracks center the shared row even when a CER example expands. */
+    aside {
+        display: grid;
+        grid-area: 1 / 1 / -1 / 2;
+        grid-template-rows: subgrid;
+        justify-items: center;
+        position: relative;
+        isolation: isolate;
+        margin: 8px 0 8px 8px;
+        padding-inline: 4vw;
+        background: var(--sea-glass);
+        border-radius: 32px;
+    }
+
+    article {
+        grid-row: 2;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        grid-area: 2 / 2;
+        padding: 0 4vw;
+        align-items: stretch;
+        background: none;
+    }
+
+    form { display: flex; flex-direction: column; }
+    form p { flex: 1; margin: 8px 0 56px; }
+    label { margin-top: 32px; font-size: 1rem; }
+    label:first-of-type { margin-top: 0; }
+    input, button[type="submit"] { height: 56px; }
+    button[type="submit"] { margin-top: 40px; }
+    [role="alert"] { margin-bottom: 20px; }
+    /* Expanding an example should not stretch the gaps between form fields. */
+    body:has(details[open]) main { align-self: start; }
+}
+
+@media (max-height: 53rem) {
+    aside {
+        background: radial-gradient(ellipse 62% 36% at 50% 18%, rgb(4 4 7 / 72%), transparent), var(--sea-glass);
+    }
+}
+
+@media (max-height: 40rem) and (min-width: 56rem) {
+    .brand, h1 { line-height: 2rem; }
+    h2 { font-size: 1.875rem; margin: 12px 0 8px; }
+    article > p { margin-bottom: 12px; }
+    summary { padding-block: 12px; }
+    form p { margin-bottom: 28px; }
+    label { margin-top: 20px; }
+    input, button[type="submit"] { height: 48px; }
+    button[type="submit"] { margin-top: 24px; }
+}

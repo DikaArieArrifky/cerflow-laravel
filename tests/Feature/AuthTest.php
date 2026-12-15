@@ -42,8 +42,13 @@ class AuthTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('CER');
         $response->assertSee('Flow');
-        $response->assertSee('Username');
-        $response->assertSee('Password');
+        $response->assertSeeText('Nama pengguna');
+        $response->assertSeeText('Kata sandi');
+        $response->assertSee('name="username"', false);
+        $response->assertSee('autocomplete="username"', false);
+        $response->assertSee('name="password"', false);
+        $response->assertSee('autocomplete="current-password"', false);
+        $response->assertDontSee('name="role"', false);
     }
 
     /**
@@ -84,13 +89,19 @@ class AuthTest extends TestCase
      */
     public function test_login_with_wrong_password_fails(): void
     {
-        $response = $this->post('/login', [
+        $response = $this->from('/login')->post('/login', [
             'username' => 'test_guru',
             'password' => 'wrongpassword',
         ]);
 
         $this->assertGuest();
+        $response->assertRedirect('/login');
         $response->assertSessionHasErrors('username');
+        $response->assertSessionMissing('_old_input.password');
+
+        $this->get('/login')
+            ->assertSee('value="test_guru"', false)
+            ->assertDontSee('wrongpassword');
     }
 
     /**
