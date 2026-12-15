@@ -1,6 +1,6 @@
 @extends('layouts.admin', [
     'pageTitle'    => 'Session Analytics Detail #S-' . $session->id,
-    'pageHeader'   => 'Session Analytics Detail',
+    'pageHeader'   => 'Detail sesi',
     'pageSubtitle' => 'Detail aktivitas, analisis pergerakan kartu, dan timeline kronologis pengerjaan siswa.'
 ])
 

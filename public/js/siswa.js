@@ -329,7 +329,7 @@ function renderCards(colOrder = null) {
         
         col.innerHTML = ordered.map(({ triplet: t }) => {
             return `
-            <div id="${getTripletCardId(type, t.id)}" class="card-item bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative transition-all group hover:border-primary-400 hover:shadow" style="opacity: 0.98;">
+            <div id="${getTripletCardId(type, t.id)}" data-kind="${type}" class="card-item bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative transition-all group hover:border-primary-400 hover:shadow" style="opacity: 0.98;">
                 <div class="card-handle cursor-grab active:cursor-grabbing">
                     <p class="text-sm leading-relaxed text-slate-700 select-none">${escapeHtml(t[type])}</p>
                 </div>
@@ -421,6 +421,7 @@ function redrawLines() {
     const canvasContainer = document.getElementById('cer-canvas-container') || document.getElementById('view-editor');
     const svg = document.getElementById('svg-canvas');
     if (canvasContainer && svg) {
+        svg.style.width = svg.style.height = '0px';
         const scrollH = Math.max(canvasContainer.scrollHeight, canvasContainer.clientHeight);
         const scrollW = Math.max(canvasContainer.scrollWidth, canvasContainer.clientWidth);
         svg.style.height = scrollH + 'px';
@@ -457,7 +458,7 @@ function redrawLines() {
                         path.setAttribute("stroke-dasharray", "8,6");
                     }
                 } else {
-                    path.setAttribute("stroke", "#4f46e5"); // indigo-600 / primary
+                    path.setAttribute("stroke", "#9adee7"); // indigo-600 / primary
                     path.setAttribute("stroke-width", "3");
                 }
                 
@@ -1019,42 +1020,50 @@ function autoArrange() {
 }
 
 // ─── Event Listeners ──────────────────────────────────────────────────────────
-document.addEventListener('mousedown', (e) => {
-    if (isLocked || isReadingModalOpen) return;
-    const node = e.target.classList.contains('node') ? e.target : e.target.closest('.node');
-    if (node) {
-        isDrawing = true;
-        startNode = node;
-        const pos = getNodePos(startNode);
-        const dl = document.getElementById('drawing-line');
-        if (dl) {
-            dl.setAttribute('x1', pos.x);
-            dl.setAttribute('y1', pos.y);
-            dl.setAttribute('x2', pos.x);
-            dl.setAttribute('y2', pos.y);
-        }
-    }
+const drawingArea = document.getElementById('cer-canvas-container');
+let drawingPointer, drawingFrame, pointerX, pointerY;
+
+function dragConnection() {
+    const bounds = drawingArea.getBoundingClientRect();
+    const speed = (position, min, max) => position < min + 36 ? -7 : position > max - 36 ? 7 : 0;
+    drawingArea.scrollBy(speed(pointerX, bounds.left, bounds.right), speed(pointerY, bounds.top, bounds.bottom));
+    const svg = document.getElementById('svg-canvas').getBoundingClientRect();
+    const line = document.getElementById('drawing-line');
+    const pos = getNodePos(startNode);
+    line.setAttribute('x1', pos.x);
+    line.setAttribute('y1', pos.y);
+    line.setAttribute('x2', pointerX - svg.left);
+    line.setAttribute('y2', pointerY - svg.top);
+    drawingFrame = requestAnimationFrame(dragConnection);
+}
+
+drawingArea?.addEventListener('pointerdown', e => {
+    const node = e.target.closest('.node');
+    if (!node || isLocked || isReadingModalOpen || isDrawing || e.button) return;
+    e.preventDefault();
+    drawingPointer = e.pointerId;
+    drawingArea.classList.add('connecting');
+    drawingArea.setPointerCapture(drawingPointer);
+    startNode = node;
+    isDrawing = true;
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    dragConnection();
 });
 
-document.addEventListener('mousemove', (e) => {
-    if (isDrawing) {
-        const dl = document.getElementById('drawing-line');
-        const svg = document.getElementById('svg-canvas');
-        if (dl && svg) {
-            const svgRect = svg.getBoundingClientRect();
-            dl.setAttribute('x2', e.clientX - svgRect.left);
-            dl.setAttribute('y2', e.clientY - svgRect.top);
-        }
-    }
+drawingArea?.addEventListener('pointermove', e => {
+    if (e.pointerId !== drawingPointer) return;
+    pointerX = e.clientX;
+    pointerY = e.clientY;
 });
 
-document.addEventListener('mouseup', (e) => {
-    if (!isDrawing) return;
-    
-    const targetNode = e.target.classList.contains('node') 
-        ? e.target 
-        : e.target.closest('.node');
-        
+function finishConnection(e) {
+    if (e.pointerId !== drawingPointer) return;
+    drawingPointer = null;
+    drawingArea.classList.remove('connecting');
+    cancelAnimationFrame(drawingFrame);
+    const targetNode = e.type === 'pointerup'
+        ? document.elementFromPoint(e.clientX, e.clientY)?.closest('.node') : null;
     if (targetNode && startNode && targetNode !== startNode) {
         handleConnectNodes(startNode, targetNode);
     } else if (targetNode && targetNode === startNode) {
@@ -1080,74 +1089,10 @@ document.addEventListener('mouseup', (e) => {
     startNode = null;
     resetDrawingLine();
     redrawLines();
-});
-
-// ─── Touch Event Listeners (Mobile / Tablet / Touchscreen) ───────────────────
-document.addEventListener('touchstart', (e) => {
-    if (isLocked || isReadingModalOpen || !e.touches || e.touches.length === 0) return;
-    const touch = e.touches[0];
-    const target = document.elementFromPoint(touch.clientX, touch.clientY);
-    const node = target && (target.classList.contains('node') ? target : target.closest('.node'));
-    if (node) {
-        isDrawing = true;
-        startNode = node;
-        const pos = getNodePos(startNode);
-        const dl = document.getElementById('drawing-line');
-        if (dl) {
-            dl.setAttribute('x1', pos.x);
-            dl.setAttribute('y1', pos.y);
-            dl.setAttribute('x2', pos.x);
-            dl.setAttribute('y2', pos.y);
-        }
-    }
-}, { passive: true });
-
-document.addEventListener('touchmove', (e) => {
-    if (isDrawing && e.touches && e.touches.length > 0) {
-        const touch = e.touches[0];
-        const dl = document.getElementById('drawing-line');
-        const svg = document.getElementById('svg-canvas');
-        if (dl && svg) {
-            const svgRect = svg.getBoundingClientRect();
-            dl.setAttribute('x2', touch.clientX - svgRect.left);
-            dl.setAttribute('y2', touch.clientY - svgRect.top);
-        }
-    }
-}, { passive: true });
-
-document.addEventListener('touchend', (e) => {
-    if (!isDrawing) return;
-    const touch = e.changedTouches && e.changedTouches.length > 0 ? e.changedTouches[0] : null;
-    let targetNode = null;
-    if (touch) {
-        const target = document.elementFromPoint(touch.clientX, touch.clientY);
-        targetNode = target && (target.classList.contains('node') ? target : target.closest('.node'));
-    }
-
-    if (targetNode && startNode && targetNode !== startNode) {
-        handleConnectNodes(startNode, targetNode);
-    } else if (targetNode && targetNode === startNode) {
-        const sCard = startNode.closest('.card-item');
-        if (sCard) {
-            const conn = startNode.classList.contains('out')
-                ? connections.find(c => c.from === sCard.id)
-                : connections.find(c => c.to === sCard.id);
-            if (conn) {
-                disconnectLine(conn.from, conn.to);
-            }
-        }
-    }
-
-    if (feedbackActive) {
-        feedbackActive = false;
-        updateFeedbackUI();
-    }
-
-    isDrawing = false;
-    startNode = null;
-    resetDrawingLine();
-    redrawLines();
-});
+}
+for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    drawingArea?.addEventListener(event, finishConnection);
+}
 
 document.addEventListener('scroll', () => {
     requestAnimationFrame(redrawLines);

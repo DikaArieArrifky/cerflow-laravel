@@ -1,21 +1,22 @@
 @extends('layouts.admin', [
-    'pageTitle'    => 'Curriculum Studio - CER Flow',
-    'pageHeader'   => 'Dashboard Dosen / Guru',
+    'pageTitle'    => 'Dashboard',
+    'pageHeader'   => 'Dashboard',
     'pageSubtitle' => 'Ringkasan aktivitas pembelajaran dan pemantauan argumentasi CER.'
 ])
 
-@section('topbar_actions')
-<a href="{{ route('admin.studio') }}" class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-    </svg>
-    <span>Buka CER Map Studio</span>
-</a>
-@endsection
-
 @section('admin_content')
 <div class="max-w-7xl mx-auto space-y-8">
-    <span class="sr-only">Create and publish learning modules</span>
+
+    <section class="sea-header">
+        <h2>Halo, {{ auth()->user()->namalengkap }}</h2>
+        <p>Pantau kegiatan siswa dan siapkan materi pembelajaran.</p>
+        <a href="{{ route('admin.studio') }}" class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>Buat materi</span>
+        </a>
+    </section>
     {{-- Summary Cards (Max 4) --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {{-- Card 1: Total Materi --}}
@@ -158,16 +159,7 @@
         </div>
     </div>
 
-    {{-- Studio Quick Card (Satisfies Test Assertions and Provides Direct Access) --}}
-    <div class="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-            <h3 class="text-sm font-semibold text-indigo-900">CER Map Studio</h3>
-            <p class="text-xs text-indigo-700 mt-0.5">Create and publish learning modules dengan komponen Claim, Evidence, dan Reasoning terstruktur.</p>
-        </div>
-        <a href="{{ route('admin.studio') }}" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm shrink-0">
-            Buka Studio Editor
-        </a>
-    </div>
+
 </div>
 @endsection
 

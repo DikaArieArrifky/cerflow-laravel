@@ -5,23 +5,23 @@
 ])
 
 @section('topbar_actions')
-<div class="flex items-center gap-2">
+<div class="studio-actions flex flex-wrap items-center gap-2">
     <a href="{{ route('admin.maps') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shadow-2xs">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
         </svg>
-        <span>Daftar Materi</span>
+        <span>Materi</span>
     </a>
 
     <button type="button" onclick="openAIExtractor()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors shadow-2xs">
         <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
         </svg>
-        <span>AI Extract</span>
+        <span>Ekstrak AI</span>
     </button>
 
     <a id="btn-preview-map" href="#" target="_blank" class="hidden inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shadow-2xs">
-        <span>Preview</span>
+        <span>Pratinjau</span>
     </a>
 
     <button type="button" id="btn-delete-map" onclick="deleteMap(currentMapId)" class="hidden inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-red-600 bg-white border border-red-200 rounded-lg hover:bg-red-50 transition-colors shadow-2xs">
@@ -32,7 +32,7 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
         </svg>
-        <span>Simpan Map</span>
+        <span>Simpan</span>
     </button>
 </div>
 @endsection
@@ -109,7 +109,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {{-- Claim --}}
                 <div class="space-y-1.5">
-                    <label class="text-xs font-semibold text-indigo-900 flex items-center gap-1.5">
+                    <label for="in-c" class="text-xs font-semibold text-indigo-900 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                         1. Claim (Pernyataan)
                     </label>
@@ -119,7 +119,7 @@
 
                 {{-- Evidence --}}
                 <div class="space-y-1.5">
-                    <label class="text-xs font-semibold text-indigo-900 flex items-center gap-1.5">
+                    <label for="in-e" class="text-xs font-semibold text-indigo-900 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                         2. Evidence (Bukti Empiris)
                     </label>
@@ -129,7 +129,7 @@
 
                 {{-- Reasoning --}}
                 <div class="space-y-1.5">
-                    <label class="text-xs font-semibold text-indigo-900 flex items-center gap-1.5">
+                    <label for="in-r" class="text-xs font-semibold text-indigo-900 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-purple-500"></span>
                         3. Reasoning (Penalaran Ilmiah)
                     </label>
@@ -239,6 +239,5 @@
     window.INITIAL_EDIT_MAP_DATA = @json($initialEditMap);
 </script>
 <script src="{{ asset('js/api-client.js') }}"></script>
-<script src="{{ asset('js/dialog-utils.js') }}"></script>
 <script src="{{ asset('js/admin.js') }}"></script>
 @endsection

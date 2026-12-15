@@ -8,13 +8,32 @@
     <link rel="apple-touch-icon" href="{{ asset('cerflow.png') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ ($pageTitle ?? null) ? (str_ends_with($pageTitle, 'CER Flow') ? $pageTitle : $pageTitle . ' - CER Flow') : 'CER Flow' }}</title>
-    
+
     {{-- Favicon --}}
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    
+
     {{-- Tailwind CSS CDN --}}
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+        const neutral = {
+            50: '#0d0e11', 100: '#232429', 200: '#34353c', 300: '#505159',
+            400: '#a5a4af', 500: '#b6b5bf', 600: '#c1bfc5', 700: '#dedde3',
+            800: '#f1f1f4', 900: '#ffffff', 950: '#fff'
+        };
+        const mint = {
+            50: '#122523', 100: '#193832', 200: '#28594f', 300: '#417b70',
+            400: '#60cbb6', 500: '#75ddc6', 600: '#ddf7f1', 700: '#effbf8',
+            800: '#c8f1e8', 900: '#cef3ea'
+        };
+        const tones = Object.fromEntries(Object.entries({
+            red: '#ff979e', rose: '#ffa5b7', amber: '#f5c76d', yellow: '#f5d478',
+            orange: '#ffb486', blue: '#94caff', sky: '#8bdcff', cyan: '#90e4ed',
+            green: '#83e6ac', emerald: '#75ddc6', teal: '#80dece',
+            purple: '#d7b0ff', violet: '#c7b4ff', pink: '#ffaacf'
+        }).map(([key, color]) => [key, Object.fromEntries(
+            [50,100,200,300,400,500,600,700,800,900,950].map(level =>
+                [level, level < 400 ? 'color-mix(in srgb, '+color+' '+(level/6)+'%, #141519)' : color])
+        )]));
         tailwind.config = {
             theme: {
                 extend: {
@@ -30,26 +49,27 @@
                         black: '600',
                     },
                     colors: {
-                        primary: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
-                        }
-                    }
+                        ...tones, primary: mint, indigo: mint,
+                        slate: neutral, gray: neutral, zinc: neutral,
+                    },
+                    backgroundColor: {
+                        white: '#191a1e',
+                        slate: { 700: '#303137', 800: '#232429', 900: '#09090a' },
+                    },
+                    borderColor: { DEFAULT: '#34353c', white: '#34353c' },
+
                 }
             }
         }
     </script>
-    
+
     {{-- CERFlow Academic Styles --}}
     <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    
+
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/workspace.css') }}">
+    <script defer src="{{ asset('js/workspace.js') }}"></script>
 </head>
 <body class="bg-slate-50 min-h-screen flex flex-col font-sans text-slate-800 antialiased {{ $bodyClass ?? '' }}">
 
@@ -124,7 +144,8 @@
             }
 
             toast.className += ' ' + bgClass;
-            toast.innerHTML = iconSvg + `<span class="flex-1">${message}</span>`;
+            toast.innerHTML = iconSvg + '<span class="flex-1"></span>';
+            toast.lastElementChild.textContent = message;
             container.appendChild(toast);
 
             setTimeout(() => {
@@ -133,6 +154,10 @@
                 setTimeout(() => toast.remove(), 250);
             }, 3500);
         };
+
+        for (const type of ['success', 'warning', 'info', 'error']) {
+            window.Toast[type] = message => window.Toast(message, type);
+        }
 
         // CustomConfirm Promise Modal
         window.CustomConfirm = function(message) {

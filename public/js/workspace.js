@@ -1,0 +1,74 @@
+const sidebar = document.getElementById('teacher-nav');
+if (sidebar) {
+    const toggle = document.getElementById('nav-switch');
+    const shade = document.getElementById('nav-shade');
+    const narrow = matchMedia('(max-width:899px)');
+    sidebar.querySelectorAll('nav a').forEach(link => {
+        if (link.classList.contains('bg-indigo-50')) link.setAttribute('aria-current', 'page');
+    });
+    let compact = location.pathname.endsWith('/studio') || localStorage.getItem('cerflow.compact') === 'yes';
+    function updateMenu(open = false) {
+        sidebar.classList.toggle('compact', !narrow.matches && compact);
+        sidebar.classList.toggle('open', open);
+        shade.hidden = !open;
+        sidebar.nextElementSibling.inert = open;
+        toggle.setAttribute('aria-expanded', narrow.matches ? open : !compact);
+        if (open) sidebar.querySelector('a').focus();
+    }
+    toggle.onclick = () => {
+        if (narrow.matches) return updateMenu(true);
+        compact = !compact;
+        localStorage.setItem('cerflow.compact', compact ? 'yes' : 'no');
+        updateMenu();
+    };
+    shade.onclick = () => { updateMenu(); toggle.focus(); };
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !shade.hidden) shade.click();
+    });
+    narrow.onchange = () => updateMenu();
+    updateMenu();
+}
+
+const board = document.querySelector('#svg-canvas + .grid');
+if (board) {
+    const viewport = board.parentElement;
+    const toolbar = document.createElement('div');
+    toolbar.className = 'map-tools';
+    toolbar.innerHTML = `
+        <button type="button" aria-label="Geser ke kiri">&larr;</button>
+        <button type="button" aria-label="Perkecil">&minus;</button>
+        <button type="button" aria-label="Atur ulang ukuran" data-reset>100%</button>
+        <button type="button" aria-label="Perbesar">+</button>
+        <button type="button" aria-label="Geser ke kanan">&rarr;</button>`;
+    viewport.before(toolbar);
+    const [left, minus, reset, plus, right] = toolbar.children;
+    let scale = 100;
+    function zoom(next) {
+        const ratio = next / scale;
+        const x = (viewport.scrollLeft + viewport.clientWidth / 2) * ratio;
+        const y = (viewport.scrollTop + viewport.clientHeight / 2) * ratio;
+        scale = next;
+        board.style.zoom = scale / 100;
+        reset.textContent = scale + '%';
+        minus.disabled = scale <= 40;
+        plus.disabled = scale >= 180;
+        window.dispatchEvent(new Event('resize'));
+        viewport.scrollTo(x - viewport.clientWidth / 2, y - viewport.clientHeight / 2);
+    }
+    left.onclick = () => viewport.scrollBy(-viewport.clientWidth * .7, 0);
+    right.onclick = () => viewport.scrollBy(viewport.clientWidth * .7, 0);
+    minus.onclick = () => zoom(scale - 20);
+    plus.onclick = () => zoom(scale + 20);
+    reset.onclick = () => zoom(100);
+    viewport.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button || e.target.closest('.card-item,path')) return;
+        viewport.setPointerCapture(e.pointerId);
+    });
+    viewport.addEventListener('pointermove', e => {
+        if (e.pointerType === 'mouse' && viewport.hasPointerCapture(e.pointerId) && !viewport.classList.contains('connecting'))
+            viewport.scrollBy(-e.movementX, -e.movementY);
+    });
+    document.querySelectorAll('#view-editor > .sticky button').forEach(button => {
+        button.setAttribute('aria-label', button.textContent.trim());
+    });
+}

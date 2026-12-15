@@ -5,7 +5,7 @@
     .node {
         width: 16px;
         height: 16px;
-        background: #4f46e5;
+        background: #9adee7;
         border-radius: 50%;
         position: absolute;
         top: 50%;
@@ -138,7 +138,7 @@
                 if (!t) return '';
                 
                 return `
-                <div id="${id}" class="card-item bg-white border-2 border-slate-200 p-5 mb-4 relative" style="opacity: 0.95;">
+                <div id="${id}" data-kind="${type}" class="card-item bg-white border-2 border-slate-200 p-5 mb-4 relative" style="opacity: 0.95;">
                     <div class="card-handle cursor-move">
                         <p class="text-sm leading-relaxed text-slate-700 font-medium">${t[type]}</p>
                     </div>
@@ -186,6 +186,7 @@
         const editor = document.getElementById('view-editor');
         const svg = document.getElementById('svg-canvas');
         if (editor && svg) {
+            svg.style.width = svg.style.height = '0px';
             svg.style.height = Math.max(editor.scrollHeight, editor.clientHeight) + 'px';
             svg.style.width = Math.max(editor.scrollWidth, editor.clientWidth) + 'px';
         }
