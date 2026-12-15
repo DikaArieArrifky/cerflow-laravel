@@ -82,7 +82,7 @@
 
         {{-- Research Correlation Insight Banner --}}
         @if(!empty($clusteringResult['insights']['summary']))
-            <div class="p-5 rounded-xl bg-gradient-to-r from-indigo-50 via-white to-indigo-50/50 border border-indigo-200 shadow-xs flex items-start gap-4">
+            <div class="p-5 rounded-xl bg-indigo-50 border border-indigo-200 shadow-xs flex items-start gap-4">
                 <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
@@ -586,6 +586,8 @@
         const postScores = clustersData.map(c => c.avg_post_test ?? 0);
         const gainScores = clustersData.map(c => c.avg_score_diff ?? 0);
 
+        Chart.defaults.color = '#c1bfc5';
+        Chart.defaults.borderColor = '#34353c';
         // Chart 1: Bar Chart (Academic Scores)
         const ctxBar = document.getElementById('chart-scores-comparison')?.getContext('2d');
         if (ctxBar) {
@@ -597,8 +599,8 @@
                         {
                             label: 'Nilai Map CER (%)',
                             data: mapScores,
-                            backgroundColor: 'rgba(79, 70, 229, 0.85)',
-                            borderColor: '#4f46e5',
+                            backgroundColor: 'rgba(117, 221, 198, 0.85)',
+                            borderColor: '#75ddc6',
                             borderWidth: 1.5,
                             borderRadius: 6
                         },

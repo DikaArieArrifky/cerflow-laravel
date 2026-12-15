@@ -1,0 +1,39 @@
+@font-face {
+    font-family: "CERFlow UI";
+    src: local("SFUIDisplay-Light"), local("SF UI Display Light");
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: "CERFlow UI";
+    src: local("SFUIDisplay-Medium"), local("SF UI Display Medium");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "CERFlow UI";
+    src: local("SFUIDisplay-Semibold"), local("SF UI Display Semibold");
+    font-weight: 600;
+}
+
+:root {
+    --font-ui: "CERFlow UI", system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font-ui);
+    font-weight: 300;
+    letter-spacing: .015em;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    letter-spacing: inherit;
+}
+
+input, select, textarea { font-weight: inherit; }
+
+h1, strong, b { font-weight: 600; }
+h2, h3, label, button, summary { font-weight: 500; }
+
+.font-mono { font-variant-numeric: tabular-nums; }

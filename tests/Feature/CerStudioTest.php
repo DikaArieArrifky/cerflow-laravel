@@ -37,7 +37,7 @@ class CerStudioTest extends TestCase
 
     public function test_guru_can_access_studio_page(): void
     {
-        $response = $this->actingAs($this->guru)->get('/admin/dashboard');
+        $response = $this->actingAs($this->guru)->get('/admin/studio');
 
         $response->assertStatus(200);
         $response->assertSee('CER Map');

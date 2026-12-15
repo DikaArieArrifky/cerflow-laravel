@@ -201,7 +201,7 @@ class ClusteringService
             $primarySession = $userSessions->firstWhere('is_submitted', true) ?? $userSessions->first();
 
             // Extract activity logs from primary session (or all sessions if primary not found)
-            $logs = $primarySession ? $primarySession->logs : collect();
+            $logs = $primarySession ? $primarySession->logs->where('action_type', '!=', 'page_hidden')->values() : collect();
 
             $openMaterialCount = 0;
             $totalReadingDuration = 0;

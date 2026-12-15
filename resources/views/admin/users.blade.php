@@ -1,6 +1,6 @@
 @extends('layouts.admin', [
     'pageTitle'    => 'User Management - CERFlow',
-    'pageHeader'   => 'User Management',
+    'pageHeader'   => 'Pengguna',
     'pageSubtitle' => 'Kelola akun guru, dosen, dan siswa untuk akses sistem CERFlow.'
 ])
 

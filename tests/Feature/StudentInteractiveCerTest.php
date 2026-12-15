@@ -77,8 +77,8 @@ class StudentInteractiveCerTest extends TestCase
         $response = $this->actingAs($this->siswa1)->get('/student');
 
         $response->assertStatus(200);
-        $response->assertSee('Curriculum Discovery');
-        $response->assertSee('Select Topic');
+        $response->assertSee('Pilihan Topik');
+        $response->assertSee('id="map-grid"', false);
         $response->assertSee('Materi Fotosintesis Student Test 4');
         $response->assertSee('siswa.js');
         $response->assertSee('api-client.js');

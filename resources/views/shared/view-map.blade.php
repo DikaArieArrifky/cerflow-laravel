@@ -8,7 +8,7 @@
     .node {
         width: 16px;
         height: 16px;
-        background: #4f46e5;
+        background: #9adee7;
         border-radius: 50%;
         position: absolute;
         top: 50%;
@@ -166,7 +166,7 @@
                 if (!t) return '';
                 
                 return `
-                <div id="${id}" class="card-item bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative" style="opacity: 0.98;">
+                <div id="${id}" data-kind="${type}" class="card-item bg-white border border-slate-200 rounded-xl p-4 shadow-sm relative" style="opacity: 0.98;">
                     <div class="card-handle cursor-move">
                         <p class="text-sm leading-relaxed text-slate-700 font-medium select-none">${t[type]}</p>
                     </div>
@@ -214,6 +214,7 @@
         const editor = document.getElementById('view-editor');
         const svg = document.getElementById('svg-canvas');
         if (editor && svg) {
+            svg.style.width = svg.style.height = '0px';
             svg.style.height = Math.max(editor.scrollHeight, editor.clientHeight) + 'px';
             svg.style.width = Math.max(editor.scrollWidth, editor.clientWidth) + 'px';
         }
@@ -252,7 +253,7 @@
                             path.setAttribute("stroke-width", "3.5");
                         }
                     } else {
-                        path.setAttribute("stroke", "#4f46e5");
+                        path.setAttribute("stroke", "#9adee7");
                         path.setAttribute("stroke-width", "3");
                     }
 

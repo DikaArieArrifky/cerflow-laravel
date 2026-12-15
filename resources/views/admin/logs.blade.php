@@ -59,6 +59,29 @@
         </div>
     </form>
 
+    @if($reviewSessions->isNotEmpty())
+        <section class="mb-6 rounded-xl border border-amber-200 bg-white p-4" aria-labelledby="review-heading">
+            <h2 id="review-heading" class="text-sm font-bold text-slate-900">Perlu ditinjau ({{ $reviewSessions->count() }} sesi)</h2>
+            <p class="mt-1 mb-3 text-xs text-slate-600">Halaman tersembunyi minimal 3 detik sebanyak 3 kali atau lebih. Periksa konteksnya sebelum menyimpulkan adanya kecurangan.</p>
+            @foreach($reviewSessions as $review)
+                <details class="border-t border-slate-200 py-3 text-sm">
+                    <summary class="cursor-pointer text-slate-700">
+                        <strong>{{ $review->user?->namalengkap }} ({{ $review->user?->username }})</strong>
+                        · {{ $review->cerMap?->title }} · Sesi #{{ $review->id }}
+                        · {{ $review->is_submitted ? 'Sudah dikirim' : 'Belum dikirim' }}
+                        <span class="font-semibold text-amber-800"> · {{ $review->visibilityEvents->count() }} kejadian</span>
+                    </summary>
+                    <ol class="mt-2 list-decimal pl-6 text-xs leading-6 text-slate-600">
+                        @foreach($review->visibilityEvents as $event)
+                            <li>{{ \Carbon\Carbon::createFromTimestampMs($event->action_data['hidden_at_ms'], 'Asia/Jakarta')->format('d/m/Y H:i:s') }} WIB
+                                · {{ number_format($event->action_data['duration_ms'] / 1000, 1, ',', '.') }} detik</li>
+                        @endforeach
+                    </ol>
+                </details>
+            @endforeach
+        </section>
+    @endif
+
     {{-- Data Table --}}
     <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
         <div class="overflow-x-auto">

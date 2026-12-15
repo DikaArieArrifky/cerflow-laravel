@@ -58,26 +58,10 @@
      ========================================================================= --}}
 <div id="view-selector" class="flex-1 w-full max-w-6xl mx-auto px-6 py-10 overflow-y-auto">
     {{-- Header --}}
-    <div class="mb-10 text-center max-w-2xl mx-auto">
-        <span class="sr-only">Curriculum Discovery</span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-200 mb-3">
-            CERFlow Academic Space
-        </span>
-        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Pilihan <span class="text-primary-600">Materi</span>
-        </h1>
-        <span class="sr-only">Select Topic</span>
-        <p class="text-sm text-slate-500 mt-2">
-            Halo, <strong>{{ auth()->user()->namalengkap ?? 'Mahasiswa' }}</strong>. Pilih modul pembelajaran untuk memulai rekonstruksi Claim, Evidence, dan Reasoning.
-        </p>
-
-        <div class="mt-6 flex justify-center gap-3">
-            <a href="{{ route('student.history') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:border-slate-300 rounded-lg text-xs font-semibold text-slate-700 shadow-sm transition">
-                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                <span>Riwayat & Nilai Saya</span>
-            </a>
-        </div>
-    </div>
+    <section class="sea-header mb-8">
+        <h1>Pilihan Topik</h1>
+        <p>Pilih topik untuk mulai menghubungkan klaim, bukti, dan penalaran.</p>
+    </section>
 
     {{-- Topic Cards Grid (1 col mobile, 2 tablet, 3 desktop) --}}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="map-grid">
@@ -186,6 +170,10 @@
         </div>
     </div>
 
+    <p id="visibility-notice" class="shrink-0 bg-indigo-50 px-6 py-2 text-xs text-indigo-900" role="status">
+        Tetap di halaman ini, termasuk saat membaca materi. Jika halaman tersembunyi selama 3 detik atau lebih, waktunya dicatat. Mulai kejadian ketiga, dosen dapat meninjau sesi ini.
+    </p>
+
     {{-- Interactive CER Canvas --}}
     <div id="cer-canvas-container" class="flex-1 relative overflow-y-auto pb-24 p-6 bg-slate-50/50">
         <svg id="svg-canvas">
@@ -285,7 +273,7 @@
                     <p class="text-xs text-slate-500">Pahami informasi dan data ilmiah sebelum merekonstruksi Claim-Evidence-Reasoning</p>
                 </div>
             </div>
-            
+
             {{-- Timer & Close Button --}}
             <div class="flex items-center gap-3">
                 <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-mono font-semibold text-indigo-700 shadow-xs" title="Indikator Timer Waktu Membaca">
@@ -387,7 +375,7 @@
 
         <h2 class="text-xl font-bold text-slate-900 mb-1">Jawaban Berhasil Dikirim!</h2>
         <p class="text-xs text-slate-500 mb-6">Hasil rekonstruksi CER Anda telah tercatat ke dalam sistem.</p>
-        
+
         <div class="bg-slate-50 rounded-xl border border-slate-200 p-6 mb-6">
             <div id="result-score" class="text-5xl font-black text-primary-600 tracking-tight mb-1">0%</div>
             <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Skor Akhir</div>
@@ -412,6 +400,14 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 <script src="{{ asset('js/api-client.js') }}"></script>
-<script src="{{ asset('js/dialog-utils.js') }}"></script>
+<dialog id="visibility-warning" aria-labelledby="visibility-title" aria-describedby="visibility-message"
+        class="m-auto w-11/12 max-w-md rounded-xl bg-white p-6 shadow-xl backdrop:bg-slate-900/60">
+    <h2 id="visibility-title" class="text-lg font-bold text-slate-900">Halaman sempat tersembunyi</h2>
+    <p id="visibility-message" class="my-4 text-sm leading-6 text-slate-700"></p>
+    <form method="dialog" class="text-right">
+        <button autofocus class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Lanjutkan belajar</button>
+    </form>
+</dialog>
+<script src="{{ asset('js/session-visibility.js') }}"></script>
 <script src="{{ asset('js/siswa.js') }}"></script>
 @endsection

@@ -74,7 +74,7 @@ class LayoutAndBaseUITest extends TestCase
         $response->assertStatus(200);
 
         // Layout Base Elements
-        $response->assertSee('Curriculum Studio - CER Flow');
+        $response->assertSee('Dashboard - CER Flow');
         $response->assertSee('css/style.css');
         $response->assertSee('js/dialog-utils.js');
         $response->assertSee('Login as:');
@@ -90,12 +90,12 @@ class LayoutAndBaseUITest extends TestCase
         $response->assertSee('📝 Log Aktivitas');
         $response->assertSee('📊 Laporan Nilai');
         $response->assertSee('⚙️ Settings');
-        $response->assertSee('LOGOUT');
+        $response->assertSee('Keluar');
 
-        // Studio Layout Body
-        $response->assertSee('CER Map');
-        $response->assertSee('Studio');
-        $response->assertSee('Create and publish learning modules');
+        // Dashboard shortcuts
+        $response->assertSee('Buat materi');
+        $response->assertSee(route('admin.studio'));
+        $response->assertSee('id="nav-switch"', false);
 
         // Navbar Isolation (MUST NOT contain student menus)
         $response->assertDontSee('📖 Pembelajaran');
@@ -126,11 +126,11 @@ class LayoutAndBaseUITest extends TestCase
         // Siswa Navbar Elements
         $response->assertSee('📖 Pembelajaran');
         $response->assertSee('📊 Riwayat');
-        $response->assertSee('LOGOUT');
+        $response->assertSee('Keluar');
 
         // Student Topic Discovery View Elements
-        $response->assertSee('Curriculum Discovery');
-        $response->assertSee('Select Topic');
+        $response->assertSee('Pilihan Topik');
+        $response->assertSee('id="map-grid"', false);
         $response->assertSee('Topik Uji Tata Letak UI');
         $response->assertSee('Mulai Sekarang');
 
@@ -155,18 +155,21 @@ class LayoutAndBaseUITest extends TestCase
     /**
      * 7. Halaman login tetap bekerja dengan layout baru & asset css.
      */
-    public function test_login_page_renders_and_includes_style_css(): void
+    public function test_login_page_renders_with_its_own_styles_and_password_control(): void
     {
         $response = $this->get('/login');
 
         $response->assertStatus(200);
-        $response->assertSee('css/style.css');
-        $response->assertSee('CER');
-        $response->assertSee('Flow');
-        $response->assertSee('Portal');
-        $response->assertSee('Username');
-        $response->assertSee('Password');
-        $response->assertSee('MASUK KE DASHBOARD');
+        $response->assertSee('css/login.css');
+        $response->assertSeeText('Masuk ke CERFlow');
+        $response->assertSeeTextInOrder([
+            'Mengapa sendok logam terasa lebih dingin?',
+            'Klaim',
+            'Bukti',
+            'Penalaran',
+        ]);
+        $response->assertSee('aria-label="Tampilkan kata sandi"', false);
+        $response->assertSee('<button type="submit">Masuk</button>', false);
     }
 
     /**

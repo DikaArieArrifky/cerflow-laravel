@@ -57,6 +57,37 @@ class InteractionLogTest extends TestCase
         $response->assertSee('Filter Siswa');
     }
 
+    public function test_hidden_page_review_includes_open_and_submitted_sessions_without_inflating_activity(): void
+    {
+        $session = UserSession::create(['user_id' => $this->siswa->id, 'map_id' => $this->map->id]);
+        $event = [
+            'session_id' => $session->id,
+            'action_type' => 'page_hidden',
+            'action_data' => ['hidden_at_ms' => 1700000000000, 'duration_ms' => 2999],
+        ];
+        $this->actingAs($this->siswa)->postJson('/api/logs', $event)->assertUnprocessable();
+        $event['action_data']['duration_ms'] = 3000;
+        $this->postJson('/api/logs', $event)->assertCreated();
+        $this->postJson('/api/logs', $event)->assertCreated();
+        $event['action_data']['hidden_at_ms'] += 5000;
+        $this->postJson('/api/logs', $event)->assertCreated();
+        $this->assertSame(2, $session->visibilityEvents()->count());
+        $this->actingAs($this->guru)->get('/admin/logs')->assertOk()
+            ->assertViewHas('reviewSessions', fn ($rows) => ! $rows->contains($session));
+
+        $event['action_data']['hidden_at_ms'] += 5000;
+        $this->actingAs($this->siswa)->postJson('/api/logs', $event)->assertCreated();
+        $this->actingAs($this->guru)->get('/admin/logs')->assertOk()
+            ->assertViewHas('reviewSessions', fn ($rows) => $rows->contains($session))
+            ->assertSee('Belum dikirim')->assertSee('3 kejadian')->assertSee('3,0 detik')->assertSee('05:13:20 WIB');
+        $session->update(['is_submitted' => true]);
+        $this->get('/admin/logs')->assertOk()->assertSee('Sudah dikirim')
+            ->assertViewHas('reviewSessions', fn ($rows) => $rows->contains($session));
+        $this->assertSame(0, app(\App\Services\ActivityAnalyticsService::class)
+            ->calculateSessionAnalytics($session)['total_events']);
+        $this->actingAs($this->siswa)->postJson('/api/logs', $event)->assertUnprocessable();
+    }
+
     public function test_siswa_cannot_access_interaction_logs_page(): void
     {
         $response = $this->actingAs($this->siswa)->get('/admin/logs');

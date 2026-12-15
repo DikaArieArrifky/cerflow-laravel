@@ -2,127 +2,130 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure Login - CER Flow</title>
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
-    <link rel="apple-touch-icon" href="{{ asset('cerflow.png') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Masuk ke CERFlow</title>
+    <link rel="icon" href="{{ asset('cerflow.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
-<body class="bg-slate-50 min-h-screen flex flex-col justify-center items-center p-4 font-sans text-slate-800 antialiased">
-
-<script>
-    // Reset any leftover client session state upon visiting login
-    if (window.sessionStorage) {
-        sessionStorage.clear();
-    }
-</script>
-
-<div class="max-w-md w-full">
-    {{-- Card Container --}}
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-10">
-        {{-- Header Logo --}}
-        <div class="text-center mb-8">
-            <div class="w-12 h-12 rounded-xl bg-primary-600 text-white flex items-center justify-center font-bold text-lg mx-auto mb-3 shadow-sm">
-                CF
-            </div>
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900">
-                CER<span class="text-primary-600">Flow</span> <span class="text-slate-400 font-normal text-base ml-1">Portal</span>
-            </h1>
-            <p class="text-xs text-slate-500 mt-1">
-                Academic Argumentation & Learning Platform
-            </p>
-        </div>
-        
-        {{-- Error Alert --}}
-        @if ($errors->any())
-            <div class="mb-6 p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <div class="space-y-0.5">
-                    @foreach ($errors->all() as $error)
-                        <p class="font-medium">{{ $error }}</p>
-                    @endforeach
-                </div>
-            </div>
-        @endif
-
-        {{-- Login Form --}}
-        <form method="POST" action="{{ route('login.post') }}" class="space-y-4">
+<body>
+    <main>
+        <form method="post" action="{{ route('login.post') }}">
             @csrf
+            <h1>Masuk ke CERFlow</h1>
+            <p>Gunakan akun guru atau siswa untuk masuk</p>
 
-            <div>
-                <label for="username" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Username
-                </label>
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                    </span>
-                    <input type="text" 
-                           id="username" 
-                           name="username" 
-                           value="{{ old('username') }}" 
-                           autofocus 
-                           placeholder="Masukkan Username" 
-                           class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition" 
-                           required>
+            @if ($errors->any())
+                <div role="alert">
+                    @if ($errors->has('username') && filled(old('username')) && !$errors->has('password'))
+                        Nama pengguna atau kata sandi salah. Silakan coba lagi.
+                    @else
+                        Isi nama pengguna dan kata sandi untuk masuk.
+                    @endif
                 </div>
-            </div>
-            
-            <div>
-                <label for="password" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Password
-                </label>
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    </span>
-                    <input type="password" 
-                           id="password" 
-                           name="password" 
-                           placeholder="Masukkan Password" 
-                           class="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition" 
-                           required>
-                </div>
-            </div>
+            @endif
 
-            <button type="submit" class="w-full mt-6 py-2.5 px-4 bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white font-semibold text-xs rounded-lg shadow-sm transition inline-flex items-center justify-center gap-2">
-                <span>MASUK KE DASHBOARD</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </button>
+            <label for="username">Nama pengguna</label>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="Masukkan nama pengguna"
+                   autocapitalize="none" spellcheck="false" value="{{ old('username') }}" required>
+
+            <label for="password">Kata sandi</label>
+            <div class="password">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+                <button type="button" aria-label="Tampilkan kata sandi" aria-controls="password" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                        <path d="M2 12Q12-3 22 12Q12 27 2 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path class="slash" d="M3 3l18 18"/>
+                    </svg>
+                </button>
+            </div>
+            <button type="submit">Masuk</button>
         </form>
+    </main>
+    <aside aria-labelledby="example-title">
+        <article>
+            <div class="brand">
+                <img src="{{ asset('cerflow.png') }}" alt="" width="28" height="28">
+                CERFlow
+            </div>
+            <h2 id="example-title">Mengapa sendok logam terasa lebih dingin?</h2>
+            <p>Contoh argumen ilmiah dengan metode CER</p>
+            <div class="cer-steps">
+                <details name="cer">
+                    <summary>Klaim</summary>
+                    <p>Sendok logam terasa lebih dingin daripada sendok kayu meski suhu keduanya sama.</p>
+                </details>
+                <details name="cer">
+                    <summary>Bukti</summary>
+                    <p>Setelah semalaman di ruangan yang sama, kedua sendok menunjukkan suhu yang sama pada termometer.</p>
+                </details>
+                <details name="cer">
+                    <summary>Penalaran</summary>
+                    <p>Logam menghantarkan panas lebih baik daripada kayu. Panas dari tangan yang lebih hangat berpindah lebih cepat ke logam sehingga kulit terasa lebih dingin.</p>
+                </details>
+            </div>
+        </article>
+    </aside>
+    <script>
+        const steps = document.querySelector('.cer-steps');
+        let hoveredStep = null;
 
-        <p class="text-center text-slate-400 text-[11px] font-medium mt-8">
-            Cerflow Modular v2.0 (Laravel 11)
-        </p>
-    </div>
-</div>
+        function closeStep() {
+            steps.querySelector('details[open]')?.removeAttribute('open');
+        }
 
+        // Only real pointer movement should switch cards when the layout shifts.
+        steps.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse') return;
+            const step = event.target.closest('details');
+            if (step && step !== hoveredStep) step.open = true;
+            hoveredStep = step;
+        });
+        steps.addEventListener('pointerleave', event => {
+            if (event.pointerType !== 'mouse') return;
+            hoveredStep = null;
+            closeStep();
+        });
+        steps.addEventListener('click', event => {
+            if (event.pointerType === 'mouse' && event.target.closest('summary')) {
+                event.preventDefault();
+            }
+        });
+        steps.addEventListener('focusin', event => {
+            if (event.target.matches('summary:focus-visible')) {
+                event.target.closest('details').open = true;
+            }
+        });
+        steps.addEventListener('focusout', event => {
+            if (!steps.contains(event.relatedTarget) && !hoveredStep) closeStep();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeStep();
+        });
+
+        const password = document.querySelector('#password');
+        const toggle = document.querySelector('.password button');
+        const submit = document.querySelector('button[type="submit"]');
+        toggle.hidden = false;
+
+        function setVisibility(visible) {
+            password.type = visible ? 'text' : 'password';
+            toggle.setAttribute('aria-label', visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        }
+
+        toggle.addEventListener('click', () => setVisibility(password.type === 'password'));
+        submit.form.addEventListener('submit', () => {
+            setVisibility(false);
+            submit.disabled = true;
+            submit.textContent = 'Sedang masuk...';
+        });
+        window.addEventListener('pageshow', () => {
+            setVisibility(false);
+            submit.disabled = false;
+            submit.textContent = 'Masuk';
+        });
+        window.sessionStorage.clear();
+    </script>
 </body>
 </html>

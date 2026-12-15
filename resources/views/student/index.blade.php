@@ -6,27 +6,11 @@
 @section('student_content')
 <div class="flex-1 w-full max-w-6xl mx-auto px-6 py-10 overflow-y-auto">
     {{-- Header Discovery --}}
-    <div class="mb-10 text-center max-w-2xl mx-auto">
-        <span class="sr-only">Curriculum Discovery</span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-200 mb-3">
-            CERFlow Academic Space
-        </span>
-        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Pilihan <span class="text-primary-600">Materi</span>
-        </h1>
-        <span class="sr-only">Select Topic</span>
-        <p class="text-sm text-slate-500 mt-2">
-            Pilih modul pembelajaran untuk memulai rekonstruksi Claim, Evidence, dan Reasoning.
-        </p>
+    <section class="sea-header mb-8">
+        <h1>Pilihan Topik</h1>
+        <p>Pilih topik untuk mulai menghubungkan klaim, bukti, dan penalaran.</p>
+    </section>
 
-        <div class="mt-6 flex justify-center gap-3">
-            <a href="{{ route('student.history') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:border-slate-300 rounded-lg text-xs font-semibold text-slate-700 shadow-sm transition">
-                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                <span>Lihat Hasil Sebelumnya</span>
-            </a>
-        </div>
-    </div>
-    
     {{-- Topic Grid --}}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="map-grid">
         @forelse ($maps ?? [] as $index => $map)
