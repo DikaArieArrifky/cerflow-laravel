@@ -584,8 +584,14 @@
         const postScores = clustersData.map(c => c.avg_post_test ?? 0);
         const gainScores = clustersData.map(c => c.avg_score_diff ?? 0);
 
-        Chart.defaults.color = '#c1bfc5';
-        Chart.defaults.borderColor = '#34353c';
+        function updateChartTheme() {
+            const style = getComputedStyle(document.documentElement);
+            Chart.defaults.color = style.getPropertyValue('--text-secondary').trim();
+            Chart.defaults.borderColor = style.getPropertyValue('--control').trim();
+            Object.values(Chart.instances).forEach(chart => chart.update('none'));
+        }
+        updateChartTheme();
+        document.addEventListener('cerflow:theme', updateChartTheme);
         // Chart 1: Bar Chart (Academic Scores)
         const ctxBar = document.getElementById('chart-scores-comparison')?.getContext('2d');
         if (ctxBar) {

@@ -91,6 +91,7 @@
 
         {{-- User Info & Logout --}}
         <div class="p-3 bg-slate-50/50">
+            @include('layouts.theme-toggle')
             @if(auth()->check())
             <div class="px-2 py-2 mb-2">
                 <div class="text-[10px] text-slate-400 font-medium">Login as:</div>

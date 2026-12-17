@@ -198,7 +198,7 @@
     <div class="bg-white rounded-xl max-w-2xl w-full shadow-xl overflow-hidden flex flex-col max-h-[85vh]">
         <div id="dialog-ai-extract-header" class="px-6 py-4 flex items-center justify-between bg-slate-50">
             <h3 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                <span>🪄</span> AI CER Extractor (Google Gemini)
+                <span>🪄</span> AI CER Extractor
             </h3>
             <button type="button" onclick="closeAIExtractor()" class="text-slate-400 hover:text-slate-600 transition-colors">✕</button>
         </div>
@@ -211,7 +211,7 @@
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                <span>Menganalisis teks ilmiah dengan Gemini AI...</span>
+                <span>Menganalisis teks ilmiah dengan AI...</span>
             </div>
         </div>
         <div class="px-6 py-3 bg-slate-50 flex items-center justify-between">

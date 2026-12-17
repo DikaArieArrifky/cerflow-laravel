@@ -12,6 +12,13 @@
     {{-- Favicon --}}
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
+    <script>
+        try {
+            if (localStorage.getItem('cerflow.theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+            }
+        } catch {}
+    </script>
     {{-- Tailwind CSS CDN --}}
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -34,7 +41,12 @@
             [50,100,200,300,400,500,600,700,800,900,950].map(level =>
                 [level, level < 400 ? 'color-mix(in srgb, '+color+' '+(level/6)+'%, #141519)' : color])
         )]));
-        tailwind.config = {
+        const lightMint = {
+            50: '#e8f7f3', 100: '#d2f1e8', 200: '#a2e4d5', 300: '#71d3bd',
+            400: '#2eae97', 500: '#09826f', 600: '#076f60', 700: '#075a50',
+            800: '#08493f', 900: '#073b34'
+        };
+        const workspaceConfig = {
             theme: {
                 extend: {
                     letterSpacing: { tight: '-0.01em' },
@@ -60,6 +72,17 @@
                 }
             }
         }
+        function applyPalette() {
+            const light = document.documentElement.dataset.theme === 'light';
+            const extend = workspaceConfig.theme.extend;
+            tailwind.config = { theme: { extend: {
+                ...extend,
+                colors: light ? { primary: lightMint, indigo: lightMint } : extend.colors,
+                backgroundColor: light ? { white: '#fff' } : extend.backgroundColor,
+            } } };
+        }
+        applyPalette();
+        document.addEventListener('cerflow:theme', applyPalette);
     </script>
 
     {{-- CERFlow Academic Styles --}}

@@ -182,7 +182,7 @@ class LayoutAndBaseUITest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Pengaturan');
         $response->assertSee('Aplikasi');
-        $response->assertSee('Your Gemini API Key');
+        $response->assertDontSee('9Router')->assertSee('OpenAI-compatible')->assertSee('Anthropic-compatible')->assertSee('Base URL')->assertSee('Model')->assertSee('API Key');
         $response->assertSee('Simpan Perubahan');
 
         // Update API Key

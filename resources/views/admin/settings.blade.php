@@ -20,25 +20,56 @@
         @csrf
 
         <div class="px-6 py-4 bg-slate-50/75">
-            <h3 class="text-sm font-semibold text-slate-800">Gemini Integration</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Integrasi Google Gemini untuk otomatisasi ekstraksi CER dari bacaan ilmiah.</p>
+            <h3 class="text-sm font-semibold text-slate-800">Integrasi AI</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Pilih layanan untuk mengekstrak klaim, bukti, dan penalaran di CER Studio.</p>
         </div>
 
+        @php
+            $active = old('provider', $activeProvider);
+            $field = 'block w-full mt-1.5 px-3.5 py-2.5 bg-slate-50 rounded-lg text-sm font-normal text-slate-800';
+        @endphp
         <div class="p-6 space-y-5">
-            <div>
-                <label for="gemini_api_key" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Your Gemini API Key
+            @if ($errors->any())
+                <p role="alert" class="text-sm text-rose-600">{{ $errors->first() }}</p>
+            @endif
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs font-semibold text-slate-700">
+                <label id="provider-field" @class(['md:col-span-2' => $active === 'gemini'])>Provider
+                    <select name="provider" class="{{ $field }}">
+                        <option value="gemini">Google Gemini (AI Studio)</option>
+                        <option value="openai" @selected($active === 'openai')>OpenAI-compatible</option>
+                        <option value="anthropic" @selected($active === 'anthropic')>Anthropic-compatible</option>
+                    </select>
                 </label>
-
-                <div class="flex gap-2">
+                <label id="model-field" @if($active === 'gemini') hidden @endif>Model
+                    <input name="model" class="{{ $field }}" maxlength="200" required spellcheck="false">
+                </label>
+                <label id="auth-field" hidden>Autentikasi
+                    <select name="auth_type" class="{{ $field }}">
+                        <option value="x-api-key">x-api-key</option>
+                        <option value="bearer">Bearer token</option>
+                    </select>
+                </label>
+                <label id="url-field" class="md:col-span-2" @if($active === 'gemini') hidden @endif>Base URL
+                    <input type="url" name="base_url" list="router-urls" class="{{ $field }}" required spellcheck="false">
+                    <datalist id="router-urls">
+                        @foreach(config('services.router_urls') as $url)
+                            <option value="{{ $url }}"></option>
+                        @endforeach
+                    </datalist>
+                    <span id="provider-help" class="block mt-2 text-xs font-normal text-slate-500"></span>
+                </label>
+            </div>
+            <div>
+                <label for="api_key" class="block text-xs font-semibold text-slate-700 mb-1.5">API Key</label>
+                <div class="flex flex-col sm:flex-row gap-2">
                     <div class="relative flex-1">
                         <input type="password"
-                               id="gemini_api_key"
-                               name="gemini_api_key"
-                               value="{{ old('gemini_api_key', auth()->user()->gemini_api_key) }}"
+                               id="api_key"
+                               name="api_key"
+                               maxlength="4096"
                                class="w-full px-3.5 py-2.5 bg-slate-50 rounded-lg text-sm text-slate-800 font-mono focus:outline-none transition"
                                placeholder="AIzaSy..."
-                               autocomplete="off">
+                               autocomplete="new-password">
                         <button type="button"
                                 id="toggle-key-visibility"
                                 class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none"
@@ -63,22 +94,8 @@
                     </button>
                 </div>
 
-                <div id="test-result-box" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
+                <div role="status" id="test-result-box" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
 
-                <p class="text-[11px] text-slate-500 mt-2">
-                    API key digunakan untuk fitur ekstraksi CER. Dapatkan API key di
-                    <a href="https://aistudio.google.com/" target="_blank" rel="noopener" class="text-primary-600 hover:text-primary-700 underline font-medium">Google AI Studio</a>.
-                    Tersimpan terenkripsi khusus akun Anda (<strong>{{ auth()->user()->username }}</strong>).
-                </p>
-            </div>
-
-            <div class="p-3.5 rounded-lg bg-indigo-50/70 flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <p class="text-xs text-indigo-900 leading-relaxed">
-                    Fitur AI Extractor di CER Studio memanfaatkan model Gemini untuk menganalisis teks bacaan dan menghasilkan usulan klaim, bukti, dan penalaran secara terstruktur.
-                </p>
             </div>
         </div>
 
@@ -100,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const testText = document.getElementById('btn-test-text');
     const testSpinner = document.getElementById('btn-test-spinner');
     const resultBox = document.getElementById('test-result-box');
-    const keyInput = document.getElementById('gemini_api_key');
+    const keyInput = document.getElementById('api_key');
     const toggleBtn = document.getElementById('toggle-key-visibility');
 
     if (toggleBtn && keyInput) {
@@ -110,16 +127,58 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (!testBtn) return;
+    const form = keyInput.form;
+    const {provider, base_url: url, model} = form.elements;
+    const profiles = @json($profiles);
+    const help = document.getElementById('provider-help');
+
+    function updateKey() {
+        const profile = profiles[provider.value];
+        const saved = profile.saved && url.value.replace(/\/+$/, '') === profile.base_url;
+        keyInput.placeholder = saved ? 'Tersimpan. Kosongkan untuk tetap memakai kunci ini.' : 'Masukkan API key';
+        keyInput.required = provider.value !== 'gemini' && !saved;
+    }
+
+    function loadProfile() {
+        const profile = profiles[provider.value];
+        const anthropic = provider.value === 'anthropic';
+        const gemini = provider.value === 'gemini';
+        document.getElementById('provider-field').classList.toggle('md:col-span-2', gemini);
+        document.getElementById('model-field').hidden = gemini;
+        document.getElementById('url-field').hidden = gemini;
+        model.disabled = gemini;
+        url.disabled = gemini;
+        document.getElementById('auth-field').hidden = !anthropic;
+        document.getElementById('url-field').classList.toggle('md:col-span-2', !anthropic);
+        form.elements.auth_type.disabled = !anthropic;
+        form.elements.auth_type.value = profile.auth_type ?? 'x-api-key';
+        url.value = profile.base_url;
+        model.value = profile.model;
+        model.placeholder = 'ID model dari dasbor provider';
+        help.textContent = {
+            openai: 'Gunakan Base URL dari provider. CERFlow menambahkan /chat/completions secara otomatis.',
+            anthropic: 'Sertakan versi API, misalnya /v1. CERFlow menambahkan /messages secara otomatis.',
+        }[provider.value] ?? '';
+        keyInput.type = 'password';
+        keyInput.value = '';
+        updateKey();
+    }
+
+    provider.addEventListener('change', loadProfile);
+    url.addEventListener('input', () => {
+        keyInput.value = '';
+        updateKey();
+    });
+    form.addEventListener('input', () => resultBox.classList.add('hidden'));
+    loadProfile();
+    form.elements.auth_type.value = {{ Js::from(old('auth_type')) }} ?? form.elements.auth_type.value;
+    model.value = {{ Js::from(old('model')) }} ?? model.value;
+    if (!url.disabled) url.value = {{ Js::from(old('base_url')) }} ?? url.value;
+    updateKey();
 
     testBtn.addEventListener('click', async () => {
-        const apiKey = keyInput.value.trim();
-        if (!apiKey) {
-            resultBox.className = 'mt-3 p-3 rounded-lg text-xs font-medium bg-rose-50 text-rose-700';
-            resultBox.innerText = 'API Key tidak boleh kosong.';
-            resultBox.classList.remove('hidden');
-            return;
-        }
+        if (!form.reportValidity()) return;
+        const payload = Object.fromEntries(new FormData(form));
 
         testBtn.disabled = true;
         testText.innerText = 'Testing...';
@@ -135,14 +194,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': csrfToken || ''
                 },
-                body: JSON.stringify({ gemini_api_key: apiKey })
+                body: JSON.stringify(payload)
             });
 
             const data = await res.json();
+            if (JSON.stringify(payload) !== JSON.stringify(Object.fromEntries(new FormData(form)))) return;
             if (res.ok && data.status === 'success') {
                 resultBox.className = 'mt-3 p-3 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800';
                 resultBox.innerText = '✓ ' + (data.message || 'Koneksi berhasil! API Key valid.');
-                Toast.success('Koneksi Gemini API berhasil!');
+                Toast.success('Koneksi API berhasil!');
             } else {
                 resultBox.className = 'mt-3 p-3 rounded-lg text-xs font-medium bg-rose-50 text-rose-700';
                 resultBox.innerText = '✗ ' + (data.message || 'Koneksi gagal.');

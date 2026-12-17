@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AISettingsRequest;
 use App\Services\AIService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -10,7 +11,7 @@ use Illuminate\Http\Request;
 class AIController extends Controller
 {
     /**
-     * Extract CER triplets from reading text using Gemini AI.
+     * Extract CER triplets from reading text using AI.
      */
     public function extract(Request $request, AIService $aiService): JsonResponse
     {
@@ -22,7 +23,7 @@ class AIController extends Controller
         if (empty($apiKey)) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Gemini API Key belum diatur untuk akun Anda. Silakan atur API Key di menu Pengaturan.',
+                'message' => 'API Key belum diatur untuk akun Anda. Silakan atur API Key di menu Pengaturan.',
             ], 422);
         }
 
@@ -45,23 +46,12 @@ class AIController extends Controller
     }
 
     /**
-     * Test Gemini API connection with provided or saved API key.
+     * Test API connection with provided or saved API key.
      */
-    public function test(Request $request, AIService $aiService): JsonResponse
+    public function test(AISettingsRequest $request, AIService $aiService): JsonResponse
     {
-        $validated = $request->validate([
-            'gemini_api_key' => ['nullable', 'string'],
-        ]);
-
-        $apiKey = $aiService->resolveApiKey($validated['gemini_api_key'] ?? null);
-        if (empty($apiKey)) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'API Key tidak boleh kosong.',
-            ], 422);
-        }
-
-        $result = $aiService->testConnection($apiKey);
+        $data = $request->validated();
+        $result = $aiService->testConnection($data['api_key'] ?? null, $data);
 
         if (! $result['success']) {
             return response()->json([

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "public/css/workspace.css"
+        ],
+        "createdAt": "2026-12-17T04:33:35.916Z",
+        "reason": "Codex: line 174 uses dark teal #226054 on mint #def6ef with measured contrast 6.46:1. The remaining gray warning is a false positive for the Tailwind class name."
+      }
+    ]
+  }
+}

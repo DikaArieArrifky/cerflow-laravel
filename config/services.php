@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'router_urls' => array_map(
+        fn ($url) => rtrim(trim($url), '/'),
+        explode(',', env('AI_ROUTER_URLS', 'http://127.0.0.1:20128/v1,http://localhost:20128/v1'))
+    ),
+
 
     /*
     |--------------------------------------------------------------------------

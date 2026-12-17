@@ -19,5 +19,5 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => auth()->user()?->isGuru() ? route('admin.dashboard') : route('student.index'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->dontFlash(['password', 'password_confirmation', 'current_password', 'api_key', 'gemini_api_key']);
     })->create();

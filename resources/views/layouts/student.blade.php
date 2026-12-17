@@ -23,7 +23,8 @@
             </nav>
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1 sm:gap-4">
+            @include('layouts.theme-toggle')
             @if(auth()->check())
             <div class="text-right hidden sm:block">
                 <div class="text-xs font-semibold text-slate-800">{{ auth()->user()->namalengkap }}</div>
