@@ -5,10 +5,10 @@
 
 @section('topbar_actions')
 <a href="{{ route('admin.studio') }}" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
     </svg>
-    <span>+ Tambah Materi</span>
+    <span class="whitespace-nowrap">Tambah Materi</span>
 </a>
 @endsection
 

@@ -23,7 +23,10 @@ class User extends Authenticatable
         'gemini_api_key',
     ];
 
+    protected $casts = ['ai_settings' => 'encrypted:array'];
+
     protected $hidden = [
+        'ai_settings',
         'password',
         'gemini_api_key',
     ];

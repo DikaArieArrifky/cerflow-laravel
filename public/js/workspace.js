@@ -1,3 +1,20 @@
+const themeSwitch = document.getElementById('theme-toggle');
+if (themeSwitch) {
+    const root = document.documentElement;
+    function syncThemeSwitch() {
+        const light = root.dataset.theme === 'light';
+        themeSwitch.setAttribute('aria-checked', String(light));
+        themeSwitch.title = light ? 'Gunakan mode gelap' : 'Gunakan mode terang';
+    }
+    syncThemeSwitch();
+    themeSwitch.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        syncThemeSwitch();
+        try { localStorage.setItem('cerflow.theme', root.dataset.theme); } catch {}
+        document.dispatchEvent(new Event('cerflow:theme'));
+    });
+}
+
 const sidebar = document.getElementById('teacher-nav');
 if (sidebar) {
     const toggle = document.getElementById('nav-switch');

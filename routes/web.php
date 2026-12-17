@@ -2,7 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Models\CerMap;
-use Illuminate\Http\Request;
+use App\Http\Requests\AISettingsRequest;
+use App\Services\AIService;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,16 +43,32 @@ Route::middleware(['auth', 'role:guru'])->prefix('admin')->name('admin.')->group
 
     // Settings
     Route::get('/settings', function () {
-        return view('admin.settings');
+        return view('admin.settings', [
+            'profiles' => AIService::profiles(),
+            'activeProvider' => AIService::settings()['provider'] ?? 'gemini',
+        ]);
     })->name('settings');
 
-    Route::post('/settings', function (Request $request) {
-        $validated = $request->validate([
-            'gemini_api_key' => ['nullable', 'string', 'max:255'],
-        ]);
-
-        $user = auth()->user();
-        $user->gemini_api_key = $validated['gemini_api_key'] ?? null;
+    Route::post('/settings', function (AISettingsRequest $request) {
+        $data = $request->validated();
+        $user = $request->user();
+        $settings = $user->ai_settings ?? [];
+        $settings['provider'] = $data['provider'];
+        $settings[$data['provider'].'_model'] = $data['model'];
+        if ($data['provider'] !== 'gemini') {
+            $prefix = $data['provider'];
+            $settings[$prefix.'_url'] = $data['base_url'];
+            $settings[$prefix.'_key'] = $data['api_key'] ?? AIService::settings()[$prefix.'_key'];
+            if ($prefix === 'openai') {
+                unset($settings['router_url'], $settings['router_key'], $settings['9router_model']);
+            }
+            if ($prefix === 'anthropic') {
+                $settings['anthropic_auth'] = $data['auth_type'] ?? $settings['anthropic_auth'] ?? 'x-api-key';
+            }
+        } elseif (! empty($data['api_key'])) {
+            $user->gemini_api_key = $data['api_key'];
+        }
+        $user->ai_settings = $settings;
         $user->save();
 
         return back()->with('status', 'Pengaturan berhasil diperbarui.');
